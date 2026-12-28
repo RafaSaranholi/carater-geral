@@ -9443,7 +9443,7 @@ body.tema .btn-secondary{background:#2c3c4f;border:0}
 body.tema .info{color:var(--apoio);font-size:14px}
 body.tema .pl{display:inline-flex;flex-direction:column;background:#fff;border-radius:7px;overflow:hidden;width:148px;box-shadow:0 0 0 2px #0b1118;text-align:center}
 body.tema .pl i{height:11px;background:var(--faixa);display:block}
-body.tema .pl b{font:600 35px/44px Placa,sans-serif;color:#10151b;letter-spacing:2.5px;padding-left:2px}
+body.tema .pl b{font:600 33px/44px Placa,sans-serif;color:#10151b;letter-spacing:1px;padding-left:1px;white-space:nowrap}
 body.tema .user-bar{margin:0;border:0;border-radius:0;background:#101821;padding:12px 28px;flex-wrap:nowrap}
 body.tema .marca{font-size:20px;font-weight:600;white-space:nowrap;margin-right:auto}
 body.tema .user-bar .user-info{color:var(--apoio);font-size:14px;order:2;white-space:nowrap}
@@ -9551,13 +9551,14 @@ body.tema .conteudo-principal{grid-template-columns:minmax(0,1fr)}
 body.tema .item-salvo,body.tema .item-salvo[class*=carater-]{grid-template-columns:128px minmax(0,1fr);column-gap:14px;padding:12px;row-gap:8px}
 body.tema .item-salvo.sem-placa,body.tema .item-salvo[class*=carater-].sem-placa{grid-template-columns:minmax(0,1fr)}
 body.tema .pl{width:128px}
-body.tema .pl b{font-size:30px;line-height:38px}
+body.tema .pl b{font-size:28px;line-height:38px}
 body.tema .acoes{grid-column:1/-1;flex-wrap:wrap}
 body.tema .acoes>*{flex:1 0 auto;justify-content:center;text-align:center}
 body.tema .ficha .mod{font-size:18px}
 body.tema #listaSalvos{max-height:75vh}
 body.tema #appPrincipal.readonly-user #listaSalvos{max-height:none;min-height:0;overflow:visible}
 }
+body.tema .pl .traco::before{content:"-";margin:0 1px}
 </style>
 <script id="tema-placa-js">
 (function(){
@@ -9652,7 +9653,11 @@ body.tema #appPrincipal.readonly-user #listaSalvos{max-height:none;min-height:0;
     }
 
     const placa = criar("div", "pl");
-    placa.append(criar("i"), criar("b", "", dados.placa));
+    const letras = criar("b");
+    // O traço é só visual: busca, cópia e planilha continuam com a placa sem traço.
+    if (dados.placa.length === 7) letras.append(dados.placa.slice(0, 3), criar("span", "traco"), dados.placa.slice(3));
+    else letras.append(dados.placa);
+    placa.append(criar("i"), letras);
 
     const ficha = criar("div", "ficha");
     if (nome) ficha.append(criar("div", "mod", nome));
