@@ -813,17 +813,17 @@ O aceite deste termo será registrado eletronicamente com a data e hora do aceit
         <div class="auth-actions">
             <button class="btn-secondary" type="button" onclick="voltarDoAdmin()">Voltar ao extrator</button>
             <button class="btn-secondary" type="button" onclick="carregarAdmin()">Atualizar</button>
-            <button class="btn-info" type="button" onclick="abrirGerenciadorAdministradores()">👑 Administradores</button>
-            <button id="btnConfigPresencaAdminFull" class="btn-secondary" type="button" onclick="abrirConfiguracaoPresencaAdmin()">⏱️ Tempos dos indicadores</button>
+            <button class="btn-info" type="button" onclick="abrirGerenciadorAdministradores()">Administradores</button>
+            <button id="btnConfigPresencaAdminFull" class="btn-secondary" type="button" onclick="abrirConfiguracaoPresencaAdmin()">Tempos dos indicadores</button>
         </div>
 
         <div class="backup-box">
-            <h3>💾 Backup dos usuários</h3>
+            <h3>Backup dos usuários</h3>
             <p>Gera um arquivo JSON com os cadastros, dados de aprovação, selfie e quais usuários são administradores. As senhas não são exportadas, pois o Supabase não permite recuperar senhas.</p>
             <div class="backup-actions">
-                <button class="btn-success" type="button" onclick="baixarBackupUsuarios()">💾 Fazer backup agora</button>
-                <button class="btn-info" type="button" onclick="document.getElementById('arquivoBackupUsuarios').click()">♻️ Restaurar backup</button>
-                <button class="btn-dark" type="button" onclick="document.getElementById('arquivoVerificarBackupUsuarios').click()">🔍 Verificar backup</button>
+                <button class="btn-success" type="button" onclick="baixarBackupUsuarios()">Fazer backup agora</button>
+                <button class="btn-info" type="button" onclick="document.getElementById('arquivoBackupUsuarios').click()">Restaurar backup</button>
+                <button class="btn-dark" type="button" onclick="document.getElementById('arquivoVerificarBackupUsuarios').click()">Verificar backup</button>
                 <input id="arquivoBackupUsuarios" type="file" accept="application/json,.json" style="display:none" onchange="restaurarBackupUsuarios(event)">
                 <input id="arquivoVerificarBackupUsuarios" type="file" accept="application/json,.json" style="display:none" onchange="verificarBackupUsuarios(event)">
             </div>
@@ -846,7 +846,7 @@ O aceite deste termo será registrado eletronicamente com a data e hora do aceit
         </div>
         <div style="margin:10px 0 12px;">
     <input id="buscaUsuariosAprovados" type="search"
-        placeholder="🔎 Buscar por RE, nome, unidade, e-mail ou status..."
+        placeholder="Buscar por RE, nome, unidade, e-mail ou status..."
         autocomplete="off"
         style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:6px;border:1px solid #555;background:#101010;color:#eee;font-size:14px">
 </div>
@@ -857,7 +857,7 @@ O aceite deste termo será registrado eletronicamente com a data e hora do aceit
 
 <div id="adminGerenciarOverlay" onclick="if(event.target===this) fecharGerenciadorAdministradores()">
     <div class="admin-gerenciar-modal">
-        <h3>👑 Gerenciar administradores</h3>
+        <h3>Gerenciar administradores</h3>
         <p class="info">Veja os administradores ativos e ative ou desative o privilégio administrativo dos usuários aprovados.</p>
         <div id="listaAdministradoresGerenciar" class="admin-gerenciar-lista"><div class="admin-gerenciar-vazio">Carregando...</div></div>
         <div class="auth-actions">
@@ -868,7 +868,7 @@ O aceite deste termo será registrado eletronicamente com a data e hora do aceit
 
 <div id="modalPermissoesAdmin" class="mensagem-overlay" style="z-index:250000;display:none" onclick="if(event.target===this) fecharModalPermissoesAdmin()">
     <div class="admin-gerenciar-modal" style="max-width:560px">
-        <h3 id="tituloPermissoesAdmin">👑 Permissões do administrador</h3>
+        <h3 id="tituloPermissoesAdmin">Permissões do administrador</h3>
         <p id="subtituloPermissoesAdmin" class="info">Escolha exatamente o que este administrador poderá fazer.</p>
         <input type="hidden" id="permissaoAdminUserId">
         <div style="display:grid;gap:9px;margin-top:14px">
@@ -881,7 +881,7 @@ O aceite deste termo será registrado eletronicamente com a data e hora do aceit
         </div>
         <div id="permissaoAdminAviso" class="auth-msg" style="display:none"></div>
         <div class="auth-actions">
-            <button class="btn-primary" type="button" onclick="salvarPermissoesAdministrador()">💾 Confirmar permissões</button>
+            <button class="btn-primary" type="button" onclick="salvarPermissoesAdministrador()">Confirmar permissões</button>
             <button class="btn-secondary" type="button" onclick="fecharModalPermissoesAdmin()">Cancelar</button>
         </div>
     </div>
@@ -889,7 +889,7 @@ O aceite deste termo será registrado eletronicamente com a data e hora do aceit
 
 <div id="configPresencaAdminOverlay" class="bloqueio-overlay" style="display:none;z-index:260000" onclick="if(event.target===this) fecharConfiguracaoPresencaAdmin()">
     <div class="bloqueio-modal">
-        <h3>⏱️ Indicadores de atividade</h3>
+        <h3>Indicadores de atividade</h3>
         <p>Defina por quanto tempo cada indicação de atividade será exibida na lista de usuários aprovados. Este menu é exclusivo para Administrador Full.</p>
 
         <label for="presencaOnlineMinutos">🟢 Online até (minutos)</label>
@@ -913,7 +913,7 @@ O aceite deste termo será registrado eletronicamente com a data e hora do aceit
 
 <div id="adminSelfieOverlay" class="cad-selfie-overlay">
     <div class="cad-selfie-modal">
-        <h3 id="adminSelfieTitulo">📸 Selfie</h3>
+        <h3 id="adminSelfieTitulo">Selfie</h3>
         <img id="adminSelfieImagem" alt="Selfie do usuário" style="display:block;max-width:100%;max-height:70vh;margin:0 auto;background:#101010;border:1px solid #444;border-radius:8px;object-fit:contain">
         <div class="auth-actions">
             <button class="btn-secondary" type="button" onclick="fecharVisualizadorSelfie()">Fechar</button>
@@ -926,7 +926,7 @@ O aceite deste termo será registrado eletronicamente com a data e hora do aceit
 ========================================================= -->
 <div id="mensagemOverlay" class="mensagem-overlay">
     <div class="mensagem-modal" role="dialog" aria-modal="true" aria-labelledby="mensagemTitulo">
-        <h2 id="mensagemTitulo">📢 Aviso</h2>
+        <h2 id="mensagemTitulo">Aviso</h2>
         <div id="mensagemConteudo" class="mensagem-conteudo"></div>
         <div class="mensagem-fechar">
             <button class="btn-primary" type="button" onclick="fecharMensagemProgramada()">Entendi</button>
@@ -964,7 +964,7 @@ O aceite deste termo será registrado eletronicamente com a data e hora do aceit
 <!-- CONFIGURAÇÃO DE BLOQUEIO DE TELA -->
 <div id="configBloqueioOverlay" class="bloqueio-overlay" style="display:none" onclick="if(event.target===this) fecharConfiguracaoBloqueio()">
     <div class="bloqueio-modal">
-        <h3>🔒 Bloqueio de tela</h3>
+        <h3>Bloqueio de tela</h3>
         <p>Escolha após quanto tempo de inatividade a tela será bloqueada.</p>
 
         <label for="bloqueioTempo">Tempo para bloqueio</label>
@@ -1007,17 +1007,17 @@ O aceite deste termo será registrado eletronicamente com a data e hora do aceit
 <div class="user-bar">
     <div class="user-info" id="usuarioBarraInfo">Acesso autenticado.</div>
     <div class="user-actions">
-        <button id="btnCapturarTelaAdmin" class="btn-secondary" type="button" onclick="capturarTelaAdmin()" style="display:none">🖥️ Capturar tela</button>
-        <button id="btnMensagemAdmin" class="btn-secondary" type="button" onclick="alternarMensagemAdmin(event)" style="display:none">💬 Mensagem</button>
-        <button id="btnAdmin" class="btn-secondary" type="button" onclick="abrirAdmin()" style="display:none">⚙️ Aprovações<span id="badgeAprovacoes" class="aprovacoes-badge" style="display:none">0</span></button>
-        <button id="btnCoresUsuario" class="btn-secondary" type="button" onclick="alternarMenuCores(event)" style="display:none">🎨 Cores</button>
-        <button class="btn-secondary" type="button" onclick="abrirConfiguracaoBloqueio()">🔒 Bloqueio de tela</button>
-        <button id="btnTelaSempreAtiva" class="btn-secondary" type="button" onclick="alternarTelaSempreAtiva()">📱 Tela sempre ativa: OFF</button>
-       <button id="btnFrases" class="btn-secondary" type="button" onclick="alternarPaginaFrases()" style="display:none">💬 Frases prontas</button>
+        <button id="btnCapturarTelaAdmin" class="btn-secondary" type="button" onclick="capturarTelaAdmin()" style="display:none">Capturar tela</button>
+        <button id="btnMensagemAdmin" class="btn-secondary" type="button" onclick="alternarMensagemAdmin(event)" style="display:none">Mensagem</button>
+        <button id="btnAdmin" class="btn-secondary" type="button" onclick="abrirAdmin()" style="display:none">Aprovações<span id="badgeAprovacoes" class="aprovacoes-badge" style="display:none">0</span></button>
+        <button id="btnCoresUsuario" class="btn-secondary" type="button" onclick="alternarMenuCores(event)" style="display:none">Cores</button>
+        <button class="btn-secondary" type="button" onclick="abrirConfiguracaoBloqueio()">Bloqueio de tela</button>
+        <button id="btnTelaSempreAtiva" class="btn-secondary" type="button" onclick="alternarTelaSempreAtiva()">Tela sempre ativa: OFF</button>
+       <button id="btnFrases" class="btn-secondary" type="button" onclick="alternarPaginaFrases()" style="display:none">Frases prontas</button>
         <button class="btn-secondary" type="button" onclick="sairSistema()">Sair</button>
 
         <div id="coresUsuarioDropdown" class="admin-message-dropdown" aria-hidden="true" style="width:300px">
-            <h3>🎨 Cores da lista</h3>
+            <h3>Cores da lista</h3>
             <p class="dropdown-info">Escolha a cor de cada caráter. Vale só para a sua visualização e fica salvo neste aparelho.</p>
             <div class="cores-linha"><span>Roubo</span><input type="color" id="corRoubo" data-chave="roubo" value="#e53935"></div>
             <div class="cores-linha"><span>Furto</span><input type="color" id="corFurto" data-chave="furto" value="#2e7d32"></div>
@@ -1025,7 +1025,7 @@ O aceite deste termo será registrado eletronicamente com a data e hora do aceit
             <div class="cores-linha"><span>Outros / Suspeito</span><input type="color" id="corOutros" data-chave="outros" value="#f57c00"></div>
             <div class="cores-linha" style="margin-top:14px"><span>Largura do contorno</span><span id="larguraContornoValor">2 px</span></div>
             <input type="range" id="larguraContorno" min="1" max="8" step="1" value="2" style="width:100%">
-            <div class="auth-actions"><button class="btn-secondary" type="button" onclick="restaurarCoresPadrao()">↩️ Restaurar padrão</button></div>
+            <div class="auth-actions"><button class="btn-secondary" type="button" onclick="restaurarCoresPadrao()">Restaurar padrão</button></div>
         </div>
 
         <div id="adminMensagemDropdown" class="admin-message-dropdown" aria-hidden="true">
@@ -1047,8 +1047,8 @@ O aceite deste termo será registrado eletronicamente com a data e hora do aceit
             </div>
 
             <div class="auth-actions">
-                <button class="btn-primary" type="button" onclick="publicarMensagemUsuarios()">📢 Publicar</button>
-                <button class="btn-danger" type="button" onclick="desativarMensagemUsuarios()">🗑️ Desativar</button>
+                <button class="btn-primary" type="button" onclick="publicarMensagemUsuarios()">Publicar</button>
+                <button class="btn-danger" type="button" onclick="desativarMensagemUsuarios()">Desativar</button>
             </div>
 
             <div id="adminMensagemMsg" class="auth-msg" style="display:none"></div>
@@ -1076,11 +1076,11 @@ O aceite deste termo será registrado eletronicamente com a data e hora do aceit
 <div>
 
     <button onclick="extrairInteira()">
-        📄 Extrair imagem inteira
+        Extrair imagem inteira
     </button>
 
     <button onclick="extrairSomenteCarater()">
-        🔎 Extrair somente o caráter
+        Extrair somente o caráter
     </button>
 
 </div>
@@ -1118,7 +1118,7 @@ O aceite deste termo será registrado eletronicamente com a data e hora do aceit
 ></textarea>
 
 <div class="botoes-salvar-abaixo" id="botoesEditorLista">
-<button id="btnAdicionarCarater" onclick="salvarTextoLista()">💾 Salvar texto na lista</button>
+<button id="btnAdicionarCarater" onclick="salvarTextoLista()">Salvar texto na lista</button>
 </div>
 
 <script>
@@ -1240,6 +1240,14 @@ function obterPontoImagem(e) {
         x: Math.max(0, Math.min(rect.width, e.clientX - rect.left)),
         y: Math.max(0, Math.min(rect.height, e.clientY - rect.top))
     };
+}
+
+function limparSelecao() {
+    selecionando = false;
+    inicioX = inicioY = selecaoX = selecaoY = selecaoW = selecaoH = 0;
+    selecao.style.display = "none";
+    selecao.style.width = "0px";
+    selecao.style.height = "0px";
 }
 
 function atualizarSelecao(e) {
@@ -3442,7 +3450,7 @@ async function extrairSomenteCarater() {
     }
 
     const botao = document.querySelector('button[onclick="extrairSomenteCarater()"]');
-    if (botao) { botao.disabled = true; botao.dataset.textoOriginal = botao.textContent; botao.textContent = "⏳ Extraindo..."; }
+    if (botao) { botao.disabled = true; botao.dataset.textoOriginal = botao.textContent; botao.textContent = "Extraindo..."; }
 
     try {
         document.getElementById("status").innerText = "Lendo imagem e conferindo emplacamento...";
@@ -3529,7 +3537,7 @@ async function extrairSomenteCarater() {
         document.getElementById("status").innerText = "Erro durante a leitura do caráter.";
         alert("Não foi possível reconhecer o caráter. Tente uma imagem mais nítida ou recorte a área relevante.");
     } finally {
-        if (botao) { botao.disabled = false; botao.textContent = botao.dataset.textoOriginal || "🔎 Extrair somente o caráter"; }
+        if (botao) { botao.disabled = false; botao.textContent = botao.dataset.textoOriginal || "Extrair somente o caráter"; }
     }
 }
 
@@ -3574,6 +3582,13 @@ async function sincronizarBpmUsuario() {
 async function carregarLista() {
     const container = document.getElementById("listaSalvos");
     if (!container) return;
+
+    // Quem só tem o Extrator de texto não recebe a lista de caráter geral.
+    if (podeExtrator && !souAdmin) {
+        listaTextos = [];
+        renderizarLista();
+        return;
+    }
 
     const primeiraCarga = !listaTextos.length;
     const rolagemAnterior = container.scrollTop;
@@ -3657,8 +3672,8 @@ function atualizarBotaoExcluirSelecionados() {
     botao.style.display = ehMaster ? "inline-block" : "none";
     botao.disabled = !ehMaster || total === 0;
     botao.textContent = total > 0
-        ? "🗑️ Excluir selecionados (" + total + ")"
-        : "🗑️ Excluir selecionados";
+        ? "Excluir selecionados (" + total + ")"
+        : "Excluir selecionados";
 }
 
 function alternarSelecaoRegistroMaster(id, selecionado) {
@@ -3767,7 +3782,7 @@ function renderizarLista() {
         const botaoCopiar = document.createElement("button");
         botaoCopiar.type = "button";
         botaoCopiar.className = "btn-copiar-registro";
-        botaoCopiar.textContent = "📋 Copiar";
+        botaoCopiar.textContent = "Copiar";
         botaoCopiar.addEventListener("click", function(e) {
             e.stopPropagation();
             copiarRegistroLista(registro.texto || "", numeroRegistro);
@@ -3780,7 +3795,7 @@ function renderizarLista() {
             const botaoExcluir = document.createElement("button");
             botaoExcluir.type = "button";
             botaoExcluir.className = "btn-excluir-registro";
-            botaoExcluir.textContent = "🗑️ Excluir";
+            botaoExcluir.textContent = "Excluir";
             botaoExcluir.title = "Excluir este registro";
             botaoExcluir.addEventListener("click", function(e) {
                 e.stopPropagation();
@@ -3813,7 +3828,7 @@ function adicionarObservacaoRegistro(item, registro) {
     const botao = document.createElement("button");
     botao.type = "button";
     botao.className = "btn-obs" + (temObs ? " tem-obs" : "");
-    botao.textContent = "📝 Observações" + (temObs ? " •" : "");
+    botao.textContent = "Observações" + (temObs ? " •" : "");
 
     const painel = document.createElement("div");
     painel.className = "obs-painel";
@@ -3836,7 +3851,7 @@ function adicionarObservacaoRegistro(item, registro) {
         const salvar = document.createElement("button");
         salvar.type = "button";
         salvar.className = "btn-success";
-        salvar.textContent = "💾 Salvar observação";
+        salvar.textContent = "Salvar observação";
 
         const msg = document.createElement("span");
         msg.className = "obs-msg";
@@ -3861,7 +3876,7 @@ function adicionarObservacaoRegistro(item, registro) {
             msg.style.color = "#8ee0a8";
             msg.textContent = "✔ Salvo";
             botao.classList.toggle("tem-obs", registro.observacao !== "");
-            botao.textContent = "📝 Observações" + (registro.observacao !== "" ? " •" : "");
+            botao.textContent = "Observações" + (registro.observacao !== "" ? " •" : "");
         });
 
         acoes.append(salvar, msg);
@@ -4781,7 +4796,7 @@ function atualizarResumoAreasPlanilha() {
     const resumoPronto = document.getElementById("areaPlanilhaResumo");
     if (btnDownload) {
         btnDownload.disabled = true;
-        btnDownload.textContent = "⬇️ Baixar planilha preenchida";
+        btnDownload.textContent = "Baixar planilha preenchida";
     }
     if (resumoPronto) {
         resumoPronto.style.display = "none";
@@ -4798,7 +4813,7 @@ function atualizarResumoAreasPlanilha() {
 
     if (botaoGerar) {
         botaoGerar.disabled = quantidade === 0;
-        botaoGerar.textContent = "📊 Preencher planilha";
+        botaoGerar.textContent = "Preencher planilha";
     }
 
     document.querySelectorAll(".area-planilha-check").forEach(function(item) {
@@ -4887,7 +4902,7 @@ function abrirEscolhaAreaPlanilha() {
     }
     if (btnDownload) {
         btnDownload.disabled = true;
-        btnDownload.textContent = "⬇️ Baixar planilha preenchida";
+        btnDownload.textContent = "Baixar planilha preenchida";
     }
 
     overlay.classList.add("open");
@@ -4969,7 +4984,7 @@ function gerarPlanilhaDasAreas() {
         status.style.display = "block";
         status.textContent = "Localizando os veículos, criando TODA a grade da planilha e preenchendo os dados...";
     }
-    if (botaoGerar) botaoGerar.textContent = "⏳ Preenchendo planilha...";
+    if (botaoGerar) botaoGerar.textContent = "Preenchendo planilha...";
     if (resumoPronto) {
         resumoPronto.style.display = "none";
         resumoPronto.innerHTML = "";
@@ -5020,7 +5035,7 @@ function gerarPlanilhaDasAreas() {
             if (status) {
                 status.className = "area-planilha-status ok";
                 status.style.display = "block";
-                status.textContent = "✅ Planilha preenchida e validada. O download só foi liberado depois de confirmar os " + quantidadePlanilha + " veículos.";
+                status.textContent = "Planilha preenchida e validada. O download só foi liberado depois de confirmar os " + quantidadePlanilha + " veículos.";
             }
             if (resumoPronto) {
                 resumoPronto.style.display = "block";
@@ -5029,11 +5044,11 @@ function gerarPlanilhaDasAreas() {
 
             if (botaoGerar) {
                 botaoGerar.disabled = true;
-                botaoGerar.textContent = "✅ Planilha preenchida";
+                botaoGerar.textContent = "Planilha preenchida";
             }
             if (btnDownload) {
                 btnDownload.disabled = false;
-                btnDownload.textContent = "⬇️ Baixar planilha preenchida (" + quantidadePlanilha + " veículos)";
+                btnDownload.textContent = "Baixar planilha preenchida (" + quantidadePlanilha + " veículos)";
             }
 
             elementos.forEach(function(el) {
@@ -5050,17 +5065,17 @@ function gerarPlanilhaDasAreas() {
             if (status) {
                 status.className = "area-planilha-status err";
                 status.style.display = "block";
-                status.textContent = "❌ " + (erro.message || erro);
+                status.textContent = "" + (erro.message || erro);
             }
             alert("A planilha não foi liberada para download. " + (erro.message || erro));
             elementos.forEach(function(el) { el.disabled = false; });
             if (botaoGerar) {
                 botaoGerar.disabled = false;
-                botaoGerar.textContent = "📊 Preencher planilha";
+                botaoGerar.textContent = "Preencher planilha";
             }
             if (btnDownload) {
                 btnDownload.disabled = true;
-                btnDownload.textContent = "⬇️ Baixar planilha preenchida";
+                btnDownload.textContent = "Baixar planilha preenchida";
             }
             atualizarResumoAreasPlanilha();
         }
@@ -5080,7 +5095,7 @@ async function baixarPlanilhaPreenchida() {
     const btnDownload = document.getElementById("btnBaixarPlanilhaPronta");
     if (btnDownload) {
         btnDownload.disabled = true;
-        btnDownload.textContent = "⏳ Baixando planilha preenchida...";
+        btnDownload.textContent = "Baixando planilha preenchida...";
     }
 
     try {
@@ -5108,7 +5123,7 @@ async function baixarPlanilhaPreenchida() {
         const status = document.getElementById("areaPlanilhaStatus");
         if (status) {
             status.className = "area-planilha-status ok";
-            status.textContent = "✅ Download concluído. O arquivo foi gerado somente depois de a planilha estar preenchida e validada.";
+            status.textContent = "Download concluído. O arquivo foi gerado somente depois de a planilha estar preenchida e validada.";
         }
         const resumoPronto = document.getElementById("areaPlanilhaResumo");
         if (resumoPronto) resumoPronto.innerHTML += "<br><strong>Download:</strong> concluído.";
@@ -5118,7 +5133,7 @@ async function baixarPlanilhaPreenchida() {
         alert("Não foi possível baixar a planilha preenchida. " + (erro.message || erro));
         if (btnDownload) {
             btnDownload.disabled = false;
-            btnDownload.textContent = "⬇️ Baixar planilha preenchida (" + planilhaCaraterQuantidade + " veículos)";
+            btnDownload.textContent = "Baixar planilha preenchida (" + planilhaCaraterQuantidade + " veículos)";
         }
     }
 }
@@ -5229,7 +5244,7 @@ async function importarListaCarater(arquivo) {
         if (status) status.innerText = "Lendo arquivo para importação...";
         let importados = [];
         if (extensao === "txt") {
-            importados = separarRegistrosTxtImportado(await arquivo.text()).map(t => t.toUpperCase());
+            importados = separarRegistrosTxtImportado(await arquivo.text());
         } else {
             importados = await lerRegistrosExcelImportado(arquivo);
         }
@@ -5246,7 +5261,14 @@ async function importarListaCarater(arquivo) {
                 if (!Number.isNaN(tentativa.getTime())) created_at = tentativa.toISOString();
                 texto = bruto.slice(matchData[0].length).trim();
             }
-            return texto ? {texto:texto.toUpperCase(), created_at:created_at} : null;
+            // A observação exportada volta para o campo próprio, fora do texto do veículo.
+            let observacao = "";
+            const matchObs = texto.match(/\n[ \t]*\r?\n[ \t]*OBSERVAÇÃO:[ \t]*([\s\S]*)$/i);
+            if (matchObs) {
+                observacao = matchObs[1].trim();
+                texto = texto.slice(0, matchObs.index).trim();
+            }
+            return texto ? {texto:texto.toUpperCase(), created_at:created_at, observacao:observacao} : null;
         }).filter(Boolean);
         if (!importados.length) {
             alert("Nenhum registro foi encontrado no arquivo. Para Excel, use a planilha de caráter geral exportada pelo programa ou uma coluna chamada TEXTO/TEXTO COMPLETO.");
@@ -5266,6 +5288,7 @@ async function importarListaCarater(arquivo) {
         });
 
         const novos = [];
+        const observacoesImportadas = new Map();
         let duplicados = 0;
         importados.forEach(function(item) {
             const texto = item.texto;
@@ -5281,6 +5304,7 @@ async function importarListaCarater(arquivo) {
             }
             const novoRegistro = {texto: texto, criado_por: usuarioAtual.id};
             if (item.created_at) novoRegistro.created_at = item.created_at;
+            if (item.observacao) observacoesImportadas.set(texto, item.observacao);
             novos.push(novoRegistro);
         });
 
@@ -5290,14 +5314,27 @@ async function importarListaCarater(arquivo) {
             return;
         }
         let inseridos = 0;
+        let obsNaoSalvas = 0;
         for (let i = 0; i < novos.length; i += 100) {
             const lote = novos.slice(i, i + 100);
-            const { error } = await sb.from("extrator_lista_carater").insert(lote);
+            const temObs = lote.some(r => observacoesImportadas.has(r.texto));
+            const insercao = sb.from("extrator_lista_carater").insert(lote);
+            const { data: salvos, error } = await (temObs ? insercao.select("id,texto") : insercao);
             if (error) throw new Error("Falha ao inserir o lote iniciado no registro " + (i + 1) + ": " + (error.message || error) + ". Já foram inseridos " + inseridos + " registro(s).");
             inseridos += lote.length;
+            if (temObs) {
+                const doLote = new Set(lote.map(r => r.texto).filter(t => observacoesImportadas.has(t)));
+                for (const reg of (salvos || [])) {
+                    if (!doLote.has(reg.texto)) continue;
+                    const { error: erroObs } = await sb.rpc("extrator_salvar_observacao", { p_id: String(reg.id), p_observacao: observacoesImportadas.get(reg.texto) });
+                    if (erroObs) console.error(erroObs);
+                    else doLote.delete(reg.texto);
+                }
+                obsNaoSalvas += doLote.size;
+            }
         }
         await carregarLista();
-        const resumo = "Importação concluída. Novos registros adicionados: " + inseridos + ". Duplicados ignorados: " + duplicados + ". Total na lista: " + listaTextos.length + ".";
+        const resumo = "Importação concluída. Novos registros adicionados: " + inseridos + ". Duplicados ignorados: " + duplicados + ". Total na lista: " + listaTextos.length + "." + (obsNaoSalvas ? " Observações que não puderam ser salvas: " + obsNaoSalvas + "." : "");
         if (status) status.innerText = resumo;
         alert(resumo);
     } catch (erro) {
@@ -5459,14 +5496,14 @@ async function excluirRegistrosPorData() {
         return '<option value="' + data + '">' + dataBR + ' — ' + quantidade + ' veículo(s)</option>';
     }).join("");
     overlay.innerHTML = '<div role="dialog" aria-modal="true" aria-labelledby="tituloModalExcluirData" style="width:min(100%,440px);background:var(--card-bg,#fff);color:var(--text-color,#222);border-radius:14px;padding:22px;box-shadow:0 18px 60px rgba(0,0,0,.4)">' +
-        '<h3 id="tituloModalExcluirData" style="margin:0 0 8px">🗑️ Excluir veículos por data</h3>' +
+        '<h3 id="tituloModalExcluirData" style="margin:0 0 8px">Excluir veículos por data</h3>' +
         '<p style="margin:0 0 14px">Selecione uma data que possui veículos salvos. A quantidade será exibida ao lado de cada data.</p>' +
         '<label for="seletorDataExcluirCarater" style="display:block;font-weight:600;margin-bottom:6px">Datas disponíveis</label>' +
         '<select id="seletorDataExcluirCarater" style="width:100%;min-height:42px;padding:8px;border-radius:8px;margin-bottom:16px">' + opcoes + '</select>' +
         '<div id="resumoExcluirDataCarater" style="font-size:13px;margin-bottom:16px"></div>' +
         '<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">' +
         '<button type="button" id="cancelarExcluirDataCarater" class="btn-secondary">Cancelar</button>' +
-        '<button type="button" id="confirmarExcluirDataCarater" class="btn-danger">🗑️ Excluir data</button>' +
+        '<button type="button" id="confirmarExcluirDataCarater" class="btn-danger">Excluir data</button>' +
         '</div></div>';
     document.body.appendChild(overlay);
 
@@ -5509,7 +5546,7 @@ async function excluirRegistrosPorData() {
             console.error(error);
             alert("Não foi possível concluir a exclusão da data. Confira suas permissões e tente novamente.");
             botaoConfirmar.disabled = false;
-            botaoConfirmar.textContent = "🗑️ Excluir data";
+            botaoConfirmar.textContent = "Excluir data";
             await carregarLista();
         }
     };
@@ -5972,6 +6009,7 @@ function mostrarResetSenha() {
 }
 
 function mostrarTelaAcesso() {
+    document.body.classList.remove("tema"); // login e cadastro mantêm o visual original
     document.getElementById("telaAcesso").style.display = "flex";
     document.getElementById("appPrincipal").style.display = "none";
     document.getElementById("adminArea").style.display = "none";
@@ -6251,7 +6289,9 @@ function mostrarAplicacao() {
     document.getElementById("telaAcesso").style.display = "none";
     document.getElementById("adminArea").style.display = "none";
     document.getElementById("appPrincipal").style.display = "block";
+    document.body.classList.add("tema");
     carregarConfiguracaoTelaSempreAtiva();
+    iniciarMonitorBloqueioTela();
 }
 
 let selfieCadastroBase64 = "";
@@ -6935,7 +6975,7 @@ document.addEventListener("click", function(event) {
 /* =========================================================
    CORES PERSONALIZADAS — somente usuário de leitura
 ========================================================= */
-const CORES_PADRAO = { roubo:"#e53935", furto:"#2e7d32", acao:"#f9a825", outros:"#f57c00" };
+const CORES_PADRAO = { roubo:"#ef4a45", furto:"#35a855", acao:"#f2c230", outros:"#f58a2c" };
 const CORES_TEXTO_PADRAO = { roubo:"#ff4d4d", furto:"#55d66f", acao:"#ffd54f", outros:"#ff9d3d" };
 
 function chaveCoresUsuario() {
@@ -7204,7 +7244,7 @@ async function entrarSistema() {
         }
 
         document.getElementById("usuarioBarraInfo").innerHTML =
-            "Usuário: <strong>RE " + perfil.re + "</strong> — " +
+            "Usuário: <strong>RE " + escapeHtml(perfil.re) + "</strong> — " +
             escapeHtml(perfil.nome_completo) + " — " +
             escapeHtml(perfil.unidade);
 
@@ -7301,16 +7341,16 @@ async function carregarGerenciadorAdministradores() {
     let html = '<div class="info"><strong>' + administradores.length + '</strong> administrador(es) ativo(s)</div>';
     administradores.forEach(u => {
         const a = adminPermissoesCache.get(u.id) || {};
-        const resumo = a.is_master ? '🔒 MASTER — acesso protegido' : (a.acesso_full ? 'Acesso Full' : [a.adicionar_remover_carater?'Adicionar/remover caráter':'',a.gerenciar_membros?'Gerenciar membros':'',a.gerenciar_admins?'Gerenciar administradores':''].filter(Boolean).join(' · ') || 'Sem permissões');
+        const resumo = a.is_master ? 'MASTER — acesso protegido' : (a.acesso_full ? 'Acesso Full' : [a.adicionar_remover_carater?'Adicionar/remover caráter':'',a.gerenciar_membros?'Gerenciar membros':'',a.gerenciar_admins?'Gerenciar administradores':''].filter(Boolean).join(' · ') || 'Sem permissões');
         const podeRetirar = u.id !== usuarioAtual?.id && !a.is_master;
-        html += `<div class="admin-gerenciar-item"><div class="info-admin"><strong>${escapeHtml(u.nome_completo || '-')}</strong><small>RE: ${escapeHtml(u.re || '-')} · ${escapeHtml(u.email_funcional || '-')}</small><small class="admin-permissao-resumo">${escapeHtml(resumo)}</small></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn-info" onclick="abrirModalPermissoesAdmin('${escapeHtml(u.id)}','${escapeHtml(u.nome_completo || 'Administrador')}')">⚙️ Permissões</button><button type="button" class="btn-warning" ${podeRetirar ? '' : 'disabled'} onclick="alterarAdministrador('${escapeHtml(u.id)}', false)">${a.is_master ? '🔒 MASTER' : (podeRetirar ? '↩️ Desativar ADM' : '🔒 Seu ADM')}</button></div></div>`;
+        html += `<div class="admin-gerenciar-item"><div class="info-admin"><strong>${escapeHtml(u.nome_completo || '-')}</strong><small>RE: ${escapeHtml(u.re || '-')} · ${escapeHtml(u.email_funcional || '-')}</small><small class="admin-permissao-resumo">${escapeHtml(resumo)}</small></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn-info" data-id="${escapeHtml(u.id)}" data-nome="${escapeHtml(u.nome_completo || 'Administrador')}" onclick="abrirModalPermissoesAdmin(this.dataset.id, this.dataset.nome)">Permissões</button><button type="button" class="btn-warning" ${podeRetirar ? '' : 'disabled'} onclick="alterarAdministrador('${escapeHtml(u.id)}', false)">${a.is_master ? 'MASTER' : (podeRetirar ? 'Desativar ADM' : 'Seu ADM')}</button></div></div>`;
     });
     html += '<hr style="border:0;border-top:1px solid #444;margin:16px 0"><div><strong>Ativar administrador</strong></div>';
     if (!disponiveis.length) {
         html += '<div class="admin-gerenciar-vazio">Todos os usuários aprovados já são administradores.</div>';
     } else {
         disponiveis.forEach(u => {
-            html += `<div class="admin-gerenciar-item"><div class="info-admin"><strong>${escapeHtml(u.nome_completo || '-')}</strong><small>RE: ${escapeHtml(u.re || '-')} · ${escapeHtml(u.email_funcional || '-')}</small></div><button type="button" class="btn-info" onclick="abrirModalPermissoesAdmin('${escapeHtml(u.id)}','${escapeHtml(u.nome_completo || 'Usuário')}')">👑 Ativar ADM</button></div>`;
+            html += `<div class="admin-gerenciar-item"><div class="info-admin"><strong>${escapeHtml(u.nome_completo || '-')}</strong><small>RE: ${escapeHtml(u.re || '-')} · ${escapeHtml(u.email_funcional || '-')}</small></div><button type="button" class="btn-info" data-id="${escapeHtml(u.id)}" data-nome="${escapeHtml(u.nome_completo || 'Usuário')}" onclick="abrirModalPermissoesAdmin(this.dataset.id, this.dataset.nome)">Ativar ADM</button></div>`;
         });
     }
     listaEl.innerHTML = html;
@@ -7339,7 +7379,7 @@ function abrirVisualizadorSelfie(base64, nome) {
     const titulo = document.getElementById("adminSelfieTitulo");
     if (!overlay || !img) return;
     img.src = base64;
-    if (titulo) titulo.textContent = "📸 Selfie — " + (nome || "Usuário");
+    if (titulo) titulo.textContent = "Selfie — " + (nome || "Usuário");
     overlay.classList.add("open");
 }
 
@@ -7474,7 +7514,7 @@ function criarBotaoBpm(usuario) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "btn-info";
-    btn.textContent = "🔁 Mover para " + rotuloBpm(destino);
+    btn.textContent = "Mover para " + rotuloBpm(destino);
     btn.title = "Hoje: " + rotuloBpm(atual) + ". Move o usuário para a lista do " + rotuloBpm(destino) + ".";
     btn.onclick = function(event) {
         event.stopPropagation();
@@ -7550,7 +7590,7 @@ function montarCardUsuario(usuario, adminIds, pendente) {
                 '<div><span>Nome:</span> ' + escapeHtml(usuario.nome_completo) + '</div>' +
                 '<div><span>Unidade:</span> ' + escapeHtml(usuario.unidade) + '</div>' +
                 '<div><span>E-mail funcional:</span> ' + escapeHtml(usuario.email_funcional) + '</div>' +
-                '<div><span>Selfie:</span> <button type="button" class="btn-secondary btn-ver-selfie" style="margin:0;padding:6px 9px;font-size:12px" ' + (usuario.selfie_base64 ? '' : 'disabled') + '>📸 ' + (usuario.selfie_base64 ? 'Ver selfie' : 'Não enviada') + '</button></div>' +
+                '<div><span>Selfie:</span> <button type="button" class="btn-secondary btn-ver-selfie" style="margin:0;padding:6px 9px;font-size:12px" ' + (usuario.selfie_base64 ? '' : 'disabled') + '>' + (usuario.selfie_base64 ? 'Ver selfie' : 'Não enviada') + '</button></div>' +
                 '<div><span>Verificação de movimento:</span> ' + (usuario.selfie_liveness_status === 'aprovado' ? '<span class="admin-status-badge ok">APROVADA</span>' : '<span class="admin-status-badge">NÃO VERIFICADA</span>') + '</div>' +
                 '<div><span>Cadastrado em:</span> ' + escapeHtml(dataTexto) + '</div>' +
                 (usuario.status === "aprovado" ? '<div><span>Aprovado em:</span> ' + escapeHtml(aprovacaoDataTexto) + '</div>' +
@@ -7572,13 +7612,13 @@ function montarCardUsuario(usuario, adminIds, pendente) {
         const aprovar = document.createElement("button");
         aprovar.className = "btn-success";
         aprovar.type = "button";
-        aprovar.textContent = "✅ Aprovar";
+        aprovar.textContent = "Aprovar";
         aprovar.onclick = () => alterarStatusUsuario(usuario.id, "aprovado");
 
         const rejeitar = document.createElement("button");
         rejeitar.className = "btn-danger";
         rejeitar.type = "button";
-        rejeitar.textContent = "❌ Rejeitar";
+        rejeitar.textContent = "Rejeitar";
         rejeitar.onclick = () => alterarStatusUsuario(usuario.id, "rejeitado");
         actions.append(aprovar, rejeitar);
         const btnBpmPendente = criarBotaoBpm(usuario);
@@ -7588,7 +7628,7 @@ function montarCardUsuario(usuario, adminIds, pendente) {
             const aprovar = document.createElement("button");
             aprovar.className = "btn-success";
             aprovar.type = "button";
-            aprovar.textContent = "✅ Aprovar";
+            aprovar.textContent = "Aprovar";
             aprovar.onclick = () => alterarStatusUsuario(usuario.id, "aprovado");
             actions.appendChild(aprovar);
         } else {
@@ -7599,7 +7639,7 @@ function montarCardUsuario(usuario, adminIds, pendente) {
                 const tornarAdmin = document.createElement("button");
                 tornarAdmin.className = "btn-info";
                 tornarAdmin.type = "button";
-                tornarAdmin.textContent = "👑 Tornar administrador";
+                tornarAdmin.textContent = "Tornar administrador";
                 tornarAdmin.onclick = () => abrirModalPermissoesAdmin(usuario.id, usuario.nome_completo, {});
                 actions.appendChild(tornarAdmin);
                 }
@@ -7607,7 +7647,7 @@ function montarCardUsuario(usuario, adminIds, pendente) {
                 const retirarAdmin = document.createElement("button");
                 retirarAdmin.className = "btn-warning";
                 retirarAdmin.type = "button";
-                retirarAdmin.textContent = "↩️ Retirar administrador";
+                retirarAdmin.textContent = "Retirar administrador";
                 retirarAdmin.disabled = ehEu || ehMaster || !(adminPermissoes.acesso_full || adminPermissoes.gerenciar_admins || adminPermissoes.is_master);
                 retirarAdmin.title = ehMaster ? "O MASTER não pode ser removido ou rebaixado." : (ehEu ? "Você não pode retirar seu próprio acesso administrativo." : "Retirar acesso de administrador");
                 retirarAdmin.onclick = () => alterarAdministrador(usuario.id, false);
@@ -7618,7 +7658,7 @@ function montarCardUsuario(usuario, adminIds, pendente) {
         const excluir = document.createElement("button");
         excluir.className = "btn-danger";
         excluir.type = "button";
-        excluir.textContent = "🗑️ Excluir usuário";
+        excluir.textContent = "Excluir usuário";
         excluir.disabled = ehEu || !(adminPermissoes.acesso_full || adminPermissoes.gerenciar_membros || adminPermissoes.is_master);
         excluir.title = ehEu ? "Você não pode excluir seu próprio usuário." : "Excluir usuário e remover o acesso";
         excluir.onclick = () => excluirUsuario(usuario.id, usuario.re, usuario.nome_completo);
@@ -7649,7 +7689,7 @@ function abrirDetalhesUsuario(usuario) {
     const cadastroTexto = usuario.created_at ? new Date(usuario.created_at).toLocaleString("pt-BR") : "-";
 
     overlay.innerHTML = '<div class="admin-gerenciar-modal admin-detalhes-modal">' +
-        '<h3>👤 Detalhes do usuário</h3>' +
+        '<h3>Detalhes do usuário</h3>' +
         '<div class="admin-grid">' +
             '<div><span>Nome:</span> <strong>' + escapeHtml(usuario.nome_completo) + '</strong></div>' +
             '<div><span>RE:</span> <strong>' + escapeHtml(usuario.re) + '</strong></div>' +
@@ -7661,7 +7701,7 @@ function abrirDetalhesUsuario(usuario) {
             '<div><span>Aprovado em:</span> ' + escapeHtml(aprovacaoDataTexto) + '</div>' +
             '<div><span>Local da aprovação:</span> ' + escapeHtml(localTexto) + '</div>' +
             '<div><span>Verificação de movimento:</span> ' + (usuario.selfie_liveness_status === "aprovado" ? '<span class="admin-status-badge ok">APROVADA</span>' : '<span class="admin-status-badge">NÃO VERIFICADA</span>') + '</div>' +
-            '<div><span>Selfie:</span> <button type="button" id="btnDetalhesSelfie" class="btn-secondary" style="margin:0;padding:6px 9px;font-size:12px" ' + (usuario.selfie_base64 ? '' : 'disabled') + '>📸 ' + (usuario.selfie_base64 ? 'Ver selfie' : 'Não enviada') + '</button></div>' +
+            '<div><span>Selfie:</span> <button type="button" id="btnDetalhesSelfie" class="btn-secondary" style="margin:0;padding:6px 9px;font-size:12px" ' + (usuario.selfie_base64 ? '' : 'disabled') + '>' + (usuario.selfie_base64 ? 'Ver selfie' : 'Não enviada') + '</button></div>' +
         '</div>' +
         '<div class="auth-actions"><button class="btn-secondary" type="button" onclick="fecharDetalhesUsuario()">Fechar</button></div>' +
         '</div>';
@@ -7963,7 +8003,7 @@ function abrirModalPermissoesAdmin(userId, nome, permissoes) {
     const overlay = document.getElementById("modalPermissoesAdmin");
     if (!overlay) return;
     document.getElementById("permissaoAdminUserId").value = userId || "";
-    document.getElementById("tituloPermissoesAdmin").textContent = "👑 Permissões — " + (nome || "Administrador");
+    document.getElementById("tituloPermissoesAdmin").textContent = "Permissões — " + (nome || "Administrador");
     const p = permissoes || {};
     document.getElementById("permAcessoFull").checked = !!p.acesso_full;
     document.getElementById("permAdicionarRemover").checked = !!p.adicionar_remover_carater;
@@ -8081,7 +8121,7 @@ async function restaurarSessao() {
     }
 
     document.getElementById("usuarioBarraInfo").innerHTML =
-        "Usuário: <strong>RE " + perfil.re + "</strong> — " +
+        "Usuário: <strong>RE " + escapeHtml(perfil.re) + "</strong> — " +
         escapeHtml(perfil.nome_completo) + " — " +
         escapeHtml(perfil.unidade);
 
@@ -8138,27 +8178,27 @@ window.addEventListener("DOMContentLoaded", restaurarSessao);
 <div class="painel-lista">
 <h3>Lista de Caráter Geral <span id="bpmBadgeLista" class="bpm-badge">BPM/M</span> <span id="contadorCarater" class="contador-carater">Total: 0</span></h3>
 <div class="lista-toolbar">
-    <input id="buscaLista" type="search" placeholder="🔎 Pesquisar emplacamento ou qualquer palavra..." autocomplete="off">
+    <input id="buscaLista" type="search" placeholder="Pesquisar emplacamento ou qualquer palavra..." autocomplete="off">
     <button type="button" onclick="limparBuscaLista()" title="Limpar pesquisa">✕</button>
 </div>
 <div id="listaSalvos"><div class="info">A lista online será carregada após o login.</div></div>
 <div class="botoes-lista" id="botoesAdminLista" style="display:none">
-<button type="button" class="btn-danger" onclick="excluirRegistrosPorData()">🗑️ Excluir data</button>
-<button onclick="limparListaOnline()">🗑️ Limpar lista</button>
-<button id="btnExcluirSelecionados" class="btn-danger" type="button" onclick="excluirSelecionadosMaster()" style="display:none" disabled>🗑️ Excluir selecionados</button>
-<button id="btnDownloadLista" onclick="abrirEscolhaDownload()">📥 Download lista de caráter</button>
-<button type="button" onclick="abrirImportacaoLista()">📤 Importar lista (TXT/Excel)</button>
+<button type="button" class="btn-danger" onclick="excluirRegistrosPorData()">Excluir data</button>
+<button onclick="limparListaOnline()">Limpar lista</button>
+<button id="btnExcluirSelecionados" class="btn-danger" type="button" onclick="excluirSelecionadosMaster()" style="display:none" disabled>Excluir selecionados</button>
+<button id="btnDownloadLista" onclick="abrirEscolhaDownload()">Download lista de caráter</button>
+<button type="button" onclick="abrirImportacaoLista()">Importar lista (TXT/Excel)</button>
 <input id="arquivoImportarLista" type="file" accept=".txt,.xlsx,.xlsm" style="display:none" onchange="importarListaCarater(this.files && this.files[0]); this.value=''">
 </div>
 <div class="botoes-lista" id="botoesUsuarioLista" style="display:none">
-<button type="button" onclick="abrirEscolhaDownload()">📥 Baixar lista de caráter</button>
+<button type="button" onclick="abrirEscolhaDownload()">Baixar lista de caráter</button>
 </div>
 <div class="info">Todos os usuários autenticados podem pesquisar, copiar e baixar a lista. Somente administradores podem adicionar, excluir e gerenciar os registros.</div>
 </div></div>
 
 
     <div id="paginaFrases" class="frases-pagina">
-  <h1>💬 Frases prontas</h1>
+  <h1>Frases prontas</h1>
   <div class="info">Clique em uma frase para copiar. Depois é só colar (Ctrl+V).</div>
 
   <div class="frases-form">
@@ -8166,14 +8206,14 @@ window.addEventListener("DOMContentLoaded", restaurarSessao);
     <div class="linha">
       <input id="fraseDestaque" type="text" placeholder="Palavra para destacar (opcional)">
       <select id="fraseEstilo">
-        <option value="grifo">🖍️ Grifar</option>
-        <option value="pisca">✨ Piscando</option>
+        <option value="grifo">Grifar</option>
+        <option value="pisca">Piscando</option>
       </select>
-      <button class="btn-success" type="button" onclick="adicionarFrase()">➕ Adicionar frase</button>
+      <button class="btn-success" type="button" onclick="adicionarFrase()">Adicionar frase</button>
     </div>
   </div>
 
-  <input id="frasesBusca" type="search" placeholder="🔎 Pesquisar frase..." autocomplete="off">
+  <input id="frasesBusca" type="search" placeholder="Pesquisar frase..." autocomplete="off">
   <div id="frasesLista"></div>
   <div id="frasesMsg" class="info"></div>
 </div>
@@ -8182,11 +8222,11 @@ window.addEventListener("DOMContentLoaded", restaurarSessao);
 
 <div id="downloadEscolhaOverlay" class="download-escolha-overlay" aria-hidden="true" onclick="if(event.target===this) fecharEscolhaDownload()">
     <div class="download-escolha-modal" role="dialog" aria-modal="true" aria-labelledby="downloadEscolhaTitulo">
-        <h3 id="downloadEscolhaTitulo">📥 Baixar lista de caráter</h3>
+        <h3 id="downloadEscolhaTitulo">Baixar lista de caráter</h3>
         <p>Escolha o formato do arquivo que deseja gerar.</p>
         <div class="download-escolha-acoes">
-            <button type="button" class="btn-primary" onclick="baixarListaTxtEscolha()">📄 Arquivo TXT</button>
-            <button type="button" class="btn-success" onclick="baixarListaPlanilha()">📊 Planilha Excel pronta</button>
+            <button type="button" class="btn-primary" onclick="baixarListaTxtEscolha()">Arquivo TXT</button>
+            <button type="button" class="btn-success" onclick="baixarListaPlanilha()">Planilha Excel pronta</button>
             <button type="button" class="btn-secondary" onclick="fecharEscolhaDownload()">Cancelar</button>
         </div>
     </div>
@@ -8194,14 +8234,14 @@ window.addEventListener("DOMContentLoaded", restaurarSessao);
 
 <div id="areaPlanilhaOverlay" class="area-planilha-overlay" aria-hidden="true" onclick="if(event.target===this) fecharEscolhaAreaPlanilha()">
     <div class="area-planilha-modal" role="dialog" aria-modal="true" aria-labelledby="areaPlanilhaTitulo">
-        <h3 id="areaPlanilhaTitulo">📊 Selecionar áreas da planilha</h3>
+        <h3 id="areaPlanilhaTitulo">Selecionar áreas da planilha</h3>
         <p>Marque uma ou mais áreas. O sistema vai localizar todos os veículos das áreas marcadas, preencher a planilha no modelo de Caráter Geral e só depois iniciar o download. A distribuição 0 a 9 segue o <strong>4º caractere do emplacamento</strong> (ex.: AAA4J35 vai para o bloco 4).</p>
 
         <div class="area-planilha-toolbar">
             <span id="areaPlanilhaContagem" class="area-planilha-contagem">Nenhuma área selecionada</span>
             <div style="display:flex;gap:6px;flex-wrap:wrap">
-                <button type="button" class="btn-secondary" onclick="selecionarTodasAreasPlanilha()">☑️ Selecionar todas</button>
-                <button type="button" class="btn-secondary" onclick="limparTodasAreasPlanilha()">⬜ Limpar</button>
+                <button type="button" class="btn-secondary" onclick="selecionarTodasAreasPlanilha()">Selecionar todas</button>
+                <button type="button" class="btn-secondary" onclick="limparTodasAreasPlanilha()">Limpar</button>
             </div>
         </div>
 
@@ -8209,8 +8249,8 @@ window.addEventListener("DOMContentLoaded", restaurarSessao);
         <div id="areaPlanilhaStatus" class="area-planilha-status"></div>
         <div id="areaPlanilhaResumo" class="area-planilha-resumo"></div>
         <div class="area-planilha-acoes">
-            <button id="btnGerarPlanilhaAreas" type="button" class="btn-success" onclick="gerarPlanilhaDasAreas()" disabled>📊 Preencher planilha</button>
-            <button id="btnBaixarPlanilhaPronta" type="button" class="btn-primary" onclick="baixarPlanilhaPreenchida()" disabled>⬇️ Baixar planilha preenchida</button>
+            <button id="btnGerarPlanilhaAreas" type="button" class="btn-success" onclick="gerarPlanilhaDasAreas()" disabled>Preencher planilha</button>
+            <button id="btnBaixarPlanilhaPronta" type="button" class="btn-primary" onclick="baixarPlanilhaPreenchida()" disabled>Baixar planilha preenchida</button>
             <button type="button" class="btn-secondary" onclick="fecharEscolhaAreaPlanilha()">Cancelar</button>
         </div>
     </div>
@@ -8282,7 +8322,7 @@ function chaveConfiguracaoTelaAtiva() {
 function atualizarBotaoTelaSempreAtiva() {
     const botao = document.getElementById("btnTelaSempreAtiva");
     if (!botao) return;
-    botao.textContent = telaSempreAtiva ? "📱 Tela sempre ativa: ON" : "📱 Tela sempre ativa: OFF";
+    botao.textContent = telaSempreAtiva ? "Tela sempre ativa: ON" : "Tela sempre ativa: OFF";
     botao.title = telaSempreAtiva
         ? "A tela permanecerá ligada enquanto o app estiver aberto e visível."
         : "A tela seguirá o tempo normal de bloqueio do celular.";
@@ -8527,7 +8567,7 @@ document.addEventListener("visibilitychange", function() {
 <div id="fotoVeiculoOverlay" class="foto-veiculo-overlay" aria-hidden="true" onclick="if(event.target===this)fecharFotoVeiculo()">
   <div class="foto-veiculo-modal" role="dialog" aria-modal="true" aria-labelledby="fotoVeiculoTitulo">
     <div class="foto-veiculo-cabecalho">
-      <h3 id="fotoVeiculoTitulo">🚗 Visualizar modelo do veículo</h3>
+      <h3 id="fotoVeiculoTitulo">Visualizar modelo do veículo</h3>
       <button type="button" onclick="fecharFotoVeiculo()" aria-label="Fechar visualização">✕</button>
     </div>
     <div id="fotoVeiculoDados" class="foto-veiculo-dados"></div>
@@ -8536,8 +8576,8 @@ document.addEventListener("visibilitychange", function() {
     <div id="fotoVeiculoCreditos" class="foto-veiculo-credito"></div>
     <div class="foto-veiculo-aviso">Foto meramente ilustrativa. Não é fotografia do veículo cadastrado e NÃO permite confirmar placa, identidade, características individuais ou a cor real do veículo procurado.</div>
     <div class="foto-veiculo-fontes">
-      <a id="fotoVeiculoPesquisa" href="#" target="_blank" rel="noopener noreferrer">🔎 Pesquisar fotos por modelo e cor</a>
-      <a id="fotoVeiculoOrigem" href="#" target="_blank" rel="noopener noreferrer" style="display:none">📸 Ver origem da foto</a>
+      <a id="fotoVeiculoPesquisa" href="#" target="_blank" rel="noopener noreferrer">Pesquisar fotos por modelo e cor</a>
+      <a id="fotoVeiculoOrigem" href="#" target="_blank" rel="noopener noreferrer" style="display:none">Ver origem da foto</a>
     </div>
   </div>
 </div>
@@ -8690,7 +8730,7 @@ function adicionarBotaoFotoVeiculo(item, texto) {
     const dados = extrairDadosFotoVeiculo(texto);
     const botao = document.createElement("a");
     botao.className = "btn-ver-veiculo";
-    botao.textContent = "🚗 Ver veículo";
+    botao.textContent = "Ver veículo";
     botao.title = "Pesquisar fotos do veículo por modelo e cor no Google";
     botao.href = urlPesquisaFotoVeiculo(dados);
     botao.target = "_blank";
@@ -8720,7 +8760,7 @@ function adicionarBotaoFotoVeiculo(item, texto) {
                         : "Foto ilustrativa do modelo encontrada; cor não confirmada";
                 });
             });
-        }, {root:document.getElementById("listaSalvos"), rootMargin:"100px"});
+        }, {root:null, rootMargin:"100px"});
     }
     botao.__dadosFotoVeiculo = dados;
     observadorFotosVeiculos.observe(botao);
@@ -8816,7 +8856,7 @@ function sairDasFrases() {
     const app = document.getElementById("appPrincipal");
     if (app) app.classList.remove("em-frases");
     const b = document.getElementById("btnFrases");
-    if (b) b.textContent = "💬 Frases prontas";
+    if (b) b.textContent = "Frases prontas";
 }
 
 async function alternarPaginaFrases() {
@@ -8827,7 +8867,7 @@ async function alternarPaginaFrases() {
     await atualizarAcessoFrases();
     if (!podeFrases) { alert("Você não tem acesso às frases prontas."); return; }
     app.classList.add("em-frases");
-    if (b) b.textContent = "↩️ Voltar ao extrator";
+    if (b) b.textContent = "Voltar ao extrator";
     await carregarFrases();
 }
 
@@ -8868,7 +8908,7 @@ function renderizarFrases() {
         const del = document.createElement("button");
         del.type = "button";
         del.className = "btn-danger frase-excluir";
-        del.textContent = "🗑️";
+        del.textContent = "Excluir";
         del.title = "Excluir frase";
         del.addEventListener("click", function (e) { e.stopPropagation(); excluirFrase(f.id); });
         div.append(txt, del);
@@ -8981,12 +9021,12 @@ montarCardUsuario = function (usuario, adminIds, pendente) {
     btn.type = "button";
     if (perm.acesso_full || perm.is_master) {
         btn.className = "btn-dark";
-        btn.textContent = "💬 Frases: acesso Full";
+        btn.textContent = "Frases: acesso Full";
         btn.disabled = true;
     } else {
         const ativo = acessosFrases.has(usuario.id);
         btn.className = ativo ? "btn-success" : "btn-dark";
-        btn.textContent = ativo ? "💬 Frases: ON" : "💬 Frases: OFF";
+        btn.textContent = ativo ? "Frases: ON" : "Frases: OFF";
         btn.title = ativo ? "Clique para retirar o acesso às frases prontas" : "Clique para liberar as frases prontas";
         btn.onclick = function (e) { e.stopPropagation(); alternarAcessoFrases(usuario.id, !ativo); };
     }
@@ -9250,12 +9290,288 @@ montarCardUsuario=function(usuario,adminIds,pendente){
   if(usuario.id===usuarioAtual?.id||(adminPermissoesCache.get(usuario.id)||{}).is_master)return item;
   const acoes=item.querySelector(".admin-actions"); if(!acoes)return item;
   const b=document.createElement("button");
-  b.type="button"; b.className="btn-danger"; b.textContent="⛔ Derrubar acesso";
+  b.type="button"; b.className="btn-danger"; b.textContent="Derrubar acesso";
   b.onclick=e=>{e.stopPropagation();derrubarUsuario(usuario.id,usuario.nome_completo);};
   acoes.appendChild(b);
   return item;
 };
 </script>
+<!-- VISUAL NOVO (não altera login/cadastro) -->
+<style id="tema-placa">@font-face{font-family:Barlow;font-weight:400;src:url(https://cdn.jsdelivr.net/npm/@fontsource/barlow@6.0.1/files/barlow-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:500;src:url(https://cdn.jsdelivr.net/npm/@fontsource/barlow@6.0.1/files/barlow-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:600;src:url(https://cdn.jsdelivr.net/npm/@fontsource/barlow@6.0.1/files/barlow-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Placa;font-weight:600;src:url(https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@6.0.1/files/barlow-condensed-latin-600-normal.woff2) format("woff2");font-display:swap}
+:root{--asfalto:#17212d;--fundo:#1f2b39;--campo:#121a24;--linha:#34455a;--texto:#eef3f8;--apoio:#a3b4c7;--azul:#2563d9;--faixa:#123f9e;
+--cor-roubo:#ef4a45;--cor-furto:#35a855;--cor-acao:#f2c230;--cor-outros:#f58a2c}
+body.tema{background:var(--asfalto);color:var(--texto);font-family:Barlow,sans-serif;padding:0;font-size:16px}
+body.tema button,body.tema input,body.tema select,body.tema textarea{font-family:inherit}
+body.tema button{border-radius:6px;font-weight:600;font-size:15px;margin:0;padding:11px 16px;background:#2c3c4f;color:var(--texto)}
+body.tema button:focus-visible,body.tema input:focus-visible,body.tema textarea:focus-visible,body.tema a:focus-visible{outline:3px solid #7fb0ff;outline-offset:2px}
+body.tema .btn-primary,body.tema #btnAdicionarCarater{background:var(--azul)!important;color:#fff!important}
+body.tema .btn-secondary{background:#2c3c4f;border:0}
+body.tema .info{color:var(--apoio);font-size:14px}
+body.tema .pl{display:inline-flex;flex-direction:column;background:#fff;border-radius:7px;overflow:hidden;width:148px;box-shadow:0 0 0 2px #0b1118;text-align:center}
+body.tema .pl i{height:11px;background:var(--faixa);display:block}
+body.tema .pl b{font:600 35px/44px Placa,sans-serif;color:#10151b;letter-spacing:2.5px;padding-left:2px}
+body.tema .user-bar{margin:0;border:0;border-radius:0;background:#101821;padding:12px 28px;flex-wrap:nowrap}
+body.tema .marca{font-size:20px;font-weight:600;white-space:nowrap;margin-right:auto}
+body.tema .user-bar .user-info{color:var(--apoio);font-size:14px;order:2;white-space:nowrap}
+body.tema .user-bar .user-actions{order:1;flex-wrap:nowrap;gap:2px}
+body.tema .user-bar button{background:none;color:#cbd7e4;font-size:14px;font-weight:500;padding:9px 11px;white-space:nowrap}
+body.tema .user-bar button:hover{background:#223041;opacity:1}
+body.tema .aprovacoes-badge{background:var(--cor-roubo);font-size:12px;height:18px;min-width:18px;line-height:18px}
+body.tema .conteudo-principal{grid-template-columns:400px minmax(0,1fr);gap:32px;padding:26px 28px;max-width:1500px;margin:auto}
+body.tema .conteudo-esquerdo h1{font-size:22px;font-weight:600;margin:0 0 14px}
+body.tema .conteudo-esquerdo h3{font-size:15px;font-weight:600;margin:20px 0 8px}
+body.tema .area{background:var(--fundo);border:2px dashed #4b617a;padding:26px 18px;margin-bottom:12px}
+body.tema .area input{max-width:100%;color:var(--apoio);font-size:14px;margin:14px 0 0}
+body.tema .area+div{display:grid;gap:8px}
+body.tema .area+div button:last-child{order:-1;background:var(--texto);color:#10151b}
+body.tema #status{color:var(--apoio);font-size:14px;margin:12px 0}
+body.tema .placa-box{border:0;background:none;padding:0;margin:18px 0 0}
+body.tema .placa-box strong{font-size:15px;font-weight:600}
+body.tema #placa{display:block;letter-spacing:4px;font:600 68px/84px Placa,sans-serif;color:#10151b;background:linear-gradient(var(--faixa) 20px,#fff 20px);padding:20px 0 0 4px;border-radius:10px;text-align:center;margin-top:10px}
+body.tema #placaConfianca{font-weight:500!important}
+body.tema textarea{background:var(--campo);border:1px solid var(--linha);font-size:15px;line-height:1.5;color:var(--texto)}
+body.tema #resultado{min-height:118px;white-space:pre-wrap!important}
+body.tema #btnAdicionarCarater{width:100%;padding:14px}
+body.tema .painel-lista{background:none;border:0;padding:0}
+body.tema .painel-lista h3{font-size:22px;font-weight:600;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+body.tema .contador-carater{font-size:15px;font-weight:400;color:var(--apoio);margin-left:auto}
+body.tema .bpm-badge{background:#2c3c4f;color:var(--texto);border-radius:4px;font-weight:600;font-size:13px;margin:0}
+body.tema .lista-toolbar{margin:0 0 12px}
+body.tema .lista-toolbar input{background:var(--campo);border:1px solid var(--linha);font-size:17px;padding:14px 16px;color:var(--texto)}
+body.tema .lista-toolbar button{border:0;background:#2c3c4f;padding:15px 17px}
+body.tema ::placeholder{color:#8ea1b6;opacity:1}
+body.tema .filtros{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto}
+body.tema .filtros button{background:none;color:#cbd7e4;font-weight:500;padding:8px 12px;white-space:nowrap;display:flex;gap:8px;align-items:center}
+body.tema .filtros button.on{background:#2c3c4f;color:#fff}
+body.tema .filtros span{width:10px;height:10px;border-radius:50%}
+body.tema #listaSalvos{max-height:calc(100vh - 300px);min-height:420px;overflow-y:auto;margin:0}
+body.tema .item-salvo,body.tema .item-salvo[class*=carater-]{background:var(--fundo);border:0;border-left:calc(var(--largura-contorno,2px)*2 + 2px) solid var(--c,#6d8299);border-radius:4px 8px 8px 4px;padding:14px 16px;margin-bottom:8px;display:grid;grid-template-columns:148px minmax(0,1fr) auto;column-gap:18px;align-items:center;white-space:normal;cursor:pointer}
+body.tema .item-salvo:hover{background:#263547}
+body.tema .carater-roubo{--c:var(--cor-roubo)}
+body.tema .carater-furto{--c:var(--cor-furto)}
+body.tema .carater-acao-criminosa{--c:var(--cor-acao)}
+body.tema .carater-outros{--c:var(--cor-outros)}
+body.tema .item-salvo>.item-numero,body.tema .item-salvo>.item-data-lancamento,body.tema .item-salvo>.placa-destaque,body.tema .item-salvo:not(.ver-texto)>.item-conteudo{display:none!important}
+body.tema .ficha .mod{font-size:19px;font-weight:600;line-height:1.25}
+body.tema .ficha .det{color:#c3d0dd;font-size:15px;margin-top:2px}
+body.tema .ficha .sit{font-size:15px;margin-top:5px;color:var(--apoio)}
+body.tema .ficha .sit b{font-weight:600;color:var(--c,#cbd7e4)}
+body.tema .ficha .ob{font-size:14px;margin-top:6px;color:#ffe49a}
+body.tema .acoes{display:flex;gap:4px;align-items:center}
+body.tema .acoes>*{position:static!important;margin:0!important;border:0!important;background:none!important;color:#cbd7e4!important;font-size:14px!important;font-weight:500!important;padding:9px 10px!important;font-family:inherit;line-height:1.2}
+body.tema .acoes>*:hover{background:#34465b!important}
+body.tema .acoes .btn-copiar-registro{background:#34465b!important;color:#fff!important;order:-1;font-weight:600!important}
+body.tema .acoes .btn-excluir-registro{color:#ff9d98!important}
+body.tema .item-selecao-master{position:static;background:none;padding:0;order:9}
+body.tema .item-selecao-master span{display:none}
+body.tema .item-selecao-master input{transform:none;width:18px;height:18px}
+body.tema .obs-painel{grid-column:1/-1}
+body.tema .botoes-lista{gap:8px;margin:16px 0 10px}
+body.tema .botoes-lista .btn-danger,body.tema .botoes-lista button[onclick^=limparLista]{background:none;color:#ff9d98;order:5}
+body.tema .item-salvo>.item-conteudo{grid-column:1/-1;font-size:14px;color:#c3d0dd;margin-top:10px;white-space:pre-wrap}
+body.tema .item-salvo.sem-placa,body.tema .item-salvo[class*=carater-].sem-placa{grid-template-columns:minmax(0,1fr) auto}
+body.tema .item-salvo.sem-placa>.item-conteudo{grid-column:auto;order:-1;margin:0}
+body.tema .acoes .so-check{display:flex}
+body.tema .filtros .sem{opacity:.55}
+body.tema .escolher{display:inline-block;margin-top:14px;padding:10px 16px;border-radius:6px;background:#2c3c4f;font-weight:600;font-size:15px;cursor:pointer}
+body.tema .escolher input{position:absolute;opacity:0;width:1px;height:1px}
+body.tema .escolher:focus-within{outline:3px solid #7fb0ff}
+body.tema .placa-box #placa.vazia{color:#9aa7b5}
+body.tema #adminArea,body.tema .frases-pagina{max-width:1100px;margin:auto;padding:26px 28px;box-sizing:border-box}
+body.tema .admin-card,body.tema .frases-form,body.tema .backup-box{background:var(--fundo);border:0;box-shadow:none}
+body.tema #adminArea .admin-card{background:var(--fundo);border:0;box-shadow:none}
+body.tema #adminArea .backup-box{background:var(--campo)}
+body.tema #adminArea .admin-item,body.tema .frase-item,body.tema .admin-gerenciar-item,body.tema .permissao-admin-opcao,body.tema .area-planilha-check{background:var(--campo);border-color:var(--linha)}
+body.tema #adminArea .admin-actions{border-top-color:var(--linha)}
+body.tema #adminArea .admin-section-title{border-bottom-color:var(--linha)}
+body.tema #adminArea .admin-count{background:var(--campo);border-color:var(--linha)}
+body.tema .admin-actions .btn-info,body.tema .btn-info,body.tema .admin-actions .btn-dark{background:#2c3c4f;color:var(--texto);border:0}
+body.tema .admin-gerenciar-modal,body.tema .bloqueio-modal,body.tema .mensagem-modal,body.tema .download-escolha-modal,body.tema .area-planilha-modal,body.tema .captura-selecao-modal,body.tema .cad-selfie-modal,body.tema .foto-veiculo-modal,body.tema .admin-message-dropdown{background:var(--fundo);border-color:var(--linha)}
+body.tema .btn-danger,body.tema .admin-actions .btn-danger{background:#a93039;color:#fff}
+body.tema .btn-success{background:#23803f;color:#fff}
+body.tema #listaPendentes .admin-item{border-left-color:#f2c230}
+body.tema #listaAprovados .admin-item{border-left-color:#35a855}
+body.tema .obs-painel{background:var(--campo);border-color:var(--linha)}
+body.tema .botoes-lista button.btn-danger{background:none;color:#ff9d98}
+body.tema #modalExcluirDataCarater>div{background:var(--fundo)!important;color:var(--texto)!important}
+body.tema .bloqueio-modal input,body.tema .bloqueio-modal select,body.tema .frases-form input,body.tema .frases-form select,body.tema #frasesBusca,body.tema .admin-message-dropdown input[type=date],body.tema .mensagem-conteudo,body.tema .admin-message-current,body.tema .auth-msg{background:var(--campo);border-color:var(--linha)}
+body.tema #adminArea #buscaUsuariosAprovados{background:var(--campo)!important;border-color:var(--linha)!important}
+body.tema .user-bar .admin-message-dropdown{white-space:normal}
+body.tema .user-bar .admin-message-dropdown button{background:#2c3c4f}
+body.tema .user-bar .admin-message-dropdown .btn-danger{background:#b02a37;color:#fff}
+body.tema #rodapeMarca{text-align:center;color:#7f93a8;font-size:13px;padding:8px 0 20px}
+body.tema .mnu{display:none}
+@media(max-width:1300px){
+body.tema .user-bar{flex-wrap:wrap}
+body.tema .user-bar .user-actions{order:3;width:100%}}
+@media(max-width:900px){
+body.tema .user-bar{padding:10px 16px}
+body.tema .user-bar .mnu{display:block;font-size:16px}
+body.tema .user-bar:not(.aberto) .user-info,body.tema .user-bar:not(.aberto) .user-actions{display:none}
+body.tema .user-bar.aberto .user-info{width:100%;white-space:normal;order:2}
+body.tema .user-bar.aberto .user-actions{display:grid;width:100%;justify-items:stretch}
+body.tema .user-bar.aberto .user-actions>button{text-align:left;padding:13px 4px;font-size:16px;border-top:1px solid #223041;border-radius:0}
+body.tema .user-bar .admin-message-dropdown{position:static;width:100%!important;max-width:none}
+body.tema .conteudo-principal,body.tema #adminArea,body.tema .frases-pagina{padding:16px}
+body.tema .conteudo-principal{grid-template-columns:minmax(0,1fr)}
+body.tema .item-salvo,body.tema .item-salvo[class*=carater-]{grid-template-columns:128px minmax(0,1fr);column-gap:14px;padding:12px;row-gap:8px}
+body.tema .item-salvo.sem-placa,body.tema .item-salvo[class*=carater-].sem-placa{grid-template-columns:minmax(0,1fr)}
+body.tema .pl{width:128px}
+body.tema .pl b{font-size:30px;line-height:38px}
+body.tema .acoes{grid-column:1/-1;flex-wrap:wrap}
+body.tema .acoes>*{flex:1 0 auto;justify-content:center;text-align:center}
+body.tema .ficha .mod{font-size:18px}
+body.tema #listaSalvos{max-height:75vh}
+body.tema #appPrincipal.readonly-user #listaSalvos{max-height:none;min-height:0;overflow:visible}
+}
+</style>
+<script id="tema-placa-js">
+(function(){
+  "use strict";
+  const NOMES = {"carater-roubo":"Roubo","carater-furto":"Furto","carater-acao-criminosa":"Ação criminosa","carater-outros":"Outros / suspeito"};
+  const VARS = {"carater-roubo":"roubo","carater-furto":"furto","carater-acao-criminosa":"acao","carater-outros":"outros"};
+  let filtroAtual = "";
+
+  function criar(tag, classe, texto){
+    const el = document.createElement(tag);
+    if (classe) el.className = classe;
+    if (texto !== undefined) el.textContent = texto;
+    return el;
+  }
+  // Primeira letra maiúscula; siglas (VW, CG, HB20) ficam como estão.
+  function bonito(valor){
+    return String(valor || "").replace(/[\/\s]+/g, " ").trim().split(" ").map(p =>
+      (p.length <= 2 && !/^(DE|DA|DO|E)$/.test(p)) || /\d/.test(p) || !/[AEIOUÀ-Ü]/.test(p) ? p
+        : /^(DE|DA|DO|E)$/.test(p) ? p.toLowerCase() : p.charAt(0) + p.slice(1).toLowerCase()).join(" ").replace(/^Sao /, "São ");
+  }
+
+  /* ----- cabeçalho e menu do celular ----- */
+  const barra = document.querySelector("#appPrincipal .user-bar");
+  const menu = criar("button", "mnu", "Menu");
+  menu.type = "button";
+  menu.setAttribute("aria-expanded", "false");
+  function abrirMenu(abrir){
+    barra.classList.toggle("aberto", abrir);
+    menu.textContent = abrir ? "Fechar" : "Menu";
+    menu.setAttribute("aria-expanded", String(abrir));
+  }
+  menu.addEventListener("click", () => abrirMenu(!barra.classList.contains("aberto")));
+  barra.prepend(criar("div", "marca", "Caráter Geral"), menu);
+  barra.querySelectorAll(".user-actions > button").forEach(b => b.addEventListener("click", () => {
+    if (b.id !== "btnCoresUsuario" && b.id !== "btnMensagemAdmin") abrirMenu(false);
+  }));
+
+  /* ----- escolher imagem ----- */
+  const arquivo = document.getElementById("arquivo");
+  const rotulo = criar("label", "escolher", "Escolher imagem");
+  arquivo.replaceWith(rotulo);
+  rotulo.appendChild(arquivo);
+  document.getElementById("buscaLista").placeholder = "Pesquisar placa, modelo, cor...";
+
+  /* ----- filtros por situação ----- */
+  const filtros = criar("div", "filtros");
+  document.querySelector(".lista-toolbar").after(filtros);
+  filtros.after(document.getElementById("botoesUsuarioLista"));
+
+  function montarFiltros(registros){
+    const total = {};
+    registros.forEach(r => { const c = classeCorCarater(r.texto); total[c] = (total[c] || 0) + 1; });
+    filtros.textContent = "";
+    ["", ...Object.keys(NOMES)].forEach(chave => {
+      const qtd = chave ? (total[chave] || 0) : registros.length;
+      const b = criar("button", (chave === filtroAtual ? "on" : "") + (qtd ? "" : " sem"));
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(chave === filtroAtual));
+      if (chave) {
+        const cor = criar("span");
+        cor.style.background = "var(--cor-" + VARS[chave] + ")";
+        b.append(cor);
+      }
+      b.append((chave ? NOMES[chave] : "Todos") + " " + qtd);
+      b.addEventListener("click", () => { filtroAtual = chave; renderizarLista(); });
+      filtros.append(b);
+    });
+  }
+
+  function montarFicha(item, registro, classe){
+    const texto = registro.texto || "";
+    const dados = extrairDadosPlanilha(registro);
+    const marca = campoCarater(texto, ["MARCA"]), modelo = campoCarater(texto, ["MODELO"]);
+    const nome = bonito(modelo && !marca.includes(modelo) ? marca + " " + modelo : marca);
+    const ano = (texto.match(/\bANO\s*[:\-]?\s*(\d{4}(?:\s*\/\s*\d{4})?)/i) || [])[1] || "";
+    const temFicha = !!(encontrarPlaca(texto) && (nome || dados.situacao));
+
+    const acoes = criar("div", "acoes");
+    item.querySelectorAll(":scope > .btn-copiar-registro, :scope > .btn-ver-veiculo, :scope > .btn-obs, :scope > .btn-excluir-registro, :scope > .item-selecao-master")
+      .forEach(el => acoes.append(el));
+    const copiar = acoes.querySelector(".btn-copiar-registro");
+    const ver = acoes.querySelector(".btn-ver-veiculo");
+    if (ver) ver.textContent = "Ver modelo";
+    const avisar = () => { copiar.textContent = "Copiado"; setTimeout(() => { copiar.textContent = "Copiar"; }, 1500); };
+    copiar.addEventListener("click", avisar);
+    item.addEventListener("click", avisar);
+
+    if (!temFicha) {               // registro fora do padrão: mostra o texto original
+      item.classList.add("sem-placa", "ver-texto");
+      item.append(acoes);
+      return;
+    }
+
+    const placa = criar("div", "pl");
+    placa.append(criar("i"), criar("b", "", dados.placa));
+
+    const ficha = criar("div", "ficha");
+    if (nome) ficha.append(criar("div", "mod", nome));
+    const detalhe = [bonito(dados.cor), ano, bonito(campoCarater(texto, ["MUNICÍPIO", "MUNICIPIO"]))].filter(Boolean).join(", ");
+    if (detalhe) ficha.append(criar("div", "det", detalhe));
+
+    const situacao = criar("div", "sit");
+    let nomeSit = NOMES[classe] || bonito(dados.situacao);
+    if (classe === "carater-outros") nomeSit = /SUSPEI/i.test(texto) ? "Suspeito" : "Outros";
+    situacao.append(criar("b", "", nomeSit || "Sem situação"));
+    const quando = new Date(registro.created_at);
+    situacao.append((dados.a ? " em " + dados.a : "") + (registro.created_at && !isNaN(quando)
+      ? ", lançado " + quando.toLocaleDateString("pt-BR") + " às " + quando.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"}) : ""));
+    ficha.append(situacao);
+    if (String(registro.observacao || "").trim()) ficha.append(criar("div", "ob", registro.observacao));
+
+    const completo = criar("button", "", "Texto");
+    completo.type = "button";
+    completo.title = "Mostrar o texto original do registro";
+    completo.addEventListener("click", e => { e.stopPropagation(); item.classList.toggle("ver-texto"); });
+    if (ver) ver.after(completo); else acoes.append(completo);
+
+    item.prepend(placa, ficha, acoes);
+  }
+
+  /* ----- aplica o visual sobre a lista já montada pelo sistema ----- */
+  const renderizarOriginal = renderizarLista;
+  renderizarLista = function(){
+    const lista = document.getElementById("listaSalvos");
+    if (!lista) return renderizarOriginal.apply(this, arguments);
+    lista.style.minHeight = lista.offsetHeight + "px";   // evita pulo da página ao atualizar
+    renderizarOriginal.apply(this, arguments);
+
+    const termo = obterTextoPesquisaLista();
+    const registros = listaTextos.filter(r => !termo || textoNormalizadoPesquisa((r.texto || "") + " " + (r.observacao || "")).includes(termo));
+    montarFiltros(registros);
+    let visiveis = 0;
+    lista.querySelectorAll(":scope > .item-salvo").forEach((item, i) => {
+      const registro = registros[i];
+      if (!registro) return;
+      const classe = classeCorCarater(registro.texto);
+      if (filtroAtual && classe !== filtroAtual) { item.remove(); return; }
+      visiveis++;
+      montarFicha(item, registro, classe);
+    });
+    if (registros.length && !visiveis) lista.append(criar("div", "info", "Nenhum registro com essa situação."));
+    lista.style.minHeight = "";
+  };
+})();
+</script>
+<div id="rodapeMarca">SARTECH.TECHNOLOGY</div>
 </body>
 </html>
-SARTECH.TECHNOLOGY
