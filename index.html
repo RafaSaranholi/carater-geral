@@ -2558,24 +2558,20 @@ function consensoPlaca(leituras) {
     let validas = 0;
 
     for (const l of leituras) {
-        const norm = normalizarCandidato(l.texto);
-        if (norm.length !== 7) continue;
+        const opcoes = candidatosPlaca(l.texto);
+        if (!opcoes.length) continue;
 
-        const correcao = melhorCorrecaoPlaca(norm, 1);
-        if (!correcao) continue;
+        // Leitura com caractere duplicado divide o voto entre as opções.
+        const duplicada = normalizarCandidato(l.texto).length > 7;
+        const peso = (Number(l.peso) || 1) * (duplicada ? 0.5 : 1);
+        const soma = opcoes.reduce((t, o) => t + (o.custo ? 0.55 : 1), 0);
 
-        const confianca = Number(l.confianca);
-        if (Number.isFinite(confianca) && confianca < 35) continue;
-
-        const fatorConfianca = Number.isFinite(confianca)
-            ? Math.max(0.45, Math.min(1, confianca / 100))
-            : 0.65;
-        const fatorCorrecao = correcao.custo === 0 ? 1 : 0.55;
-        const peso = (Number(l.peso) || 1) * fatorConfianca * fatorCorrecao;
-
-        total += peso;
-        validas++;
-        votos.set(correcao.placa, (votos.get(correcao.placa) || 0) + peso);
+        opcoes.forEach(function(o) {
+            const parte = duplicada ? peso * (o.custo ? 0.55 : 1) / soma : peso * (o.custo ? 0.55 : 1);
+            total += parte;
+            votos.set(o.placa, (votos.get(o.placa) || 0) + parte);
+        });
+        if (!duplicada) validas++;
     }
 
     if (!votos.size || !total) return null;
@@ -2588,7 +2584,8 @@ function consensoPlaca(leituras) {
         fracao: empate ? 0 : ordem[0][1] / total,
         validas,
         alternativas: ordem.slice(1).map(x => x[0]),
-        empate
+        empate,
+        lider: ordem[0][0]
     };
 }
 
@@ -2822,10 +2819,14 @@ function registrarConfiancaPlaca(info) {
     let cor = "";
 
     if (info.nivel === "alta") {
-        msg = "✔ Placa conferida em " + info.validas + " leituras independentes.";
+        msg = "✔ Placa conferida em " + info.validas + " leituras.";
         cor = "#6fdc8c";
     } else if (info.nivel === "media") {
-        msg = "Placa conferida, mas com pequena divergência entre as leituras. Vale conferir na imagem.";
+        const trocas = { "0": "0 ou O", "O": "0 ou O", "1": "1 ou I", "I": "1 ou I" };
+        const quinto = trocas[String(info.placa || "")[4]];
+        msg = quinto
+            ? "Confira na imagem se o 5º caractere é " + quinto + "."
+            : "As leituras tiveram uma pequena diferença. Confira a placa na imagem.";
         cor = "#ffd166";
     } else {
         msg = "⚠ LEITURA COM DÚVIDA — confira a placa na imagem antes de salvar.";
@@ -2856,6 +2857,127 @@ function finalizarConfiancaPlaca() {
     }
 }
 
+/* =========================================================
+   LEITURA DUPLICADA NA PLACA
+   O OCR às vezes escreve as duas opções de um caractere parecido
+   (ex.: 5S, 0O, 1I) e a placa sai com 8 ou 9 caracteres. Em vez de
+   cortar no lugar errado, testa retirar um caractere de cada par.
+========================================================= */
+const _PARECIDOS_PLACA = ["O0QD", "I1LTJ", "5S", "8B3", "6GC", "2Z7", "4A", "VY", "UV", "MNW"];
+
+function parecidosPlaca(a, b) {
+    return a === b || _PARECIDOS_PLACA.some(g => g.includes(a) && g.includes(b));
+}
+
+function candidatosPlaca(valor) {
+    const base = normalizarCandidato(valor);
+    if (base.length < 7 || base.length > 9) return [];
+    let atuais = [base];
+    while (atuais[0].length > 7) {
+        const menores = new Set();
+        atuais.forEach(function(v) {
+            for (let i = 0; i < v.length - 1; i++) {
+                if (!parecidosPlaca(v[i], v[i + 1])) continue;
+                menores.add(v.slice(0, i) + v.slice(i + 1));
+                menores.add(v.slice(0, i + 1) + v.slice(i + 2));
+            }
+        });
+        if (!menores.size) return [];
+        atuais = Array.from(menores);
+    }
+    const saida = new Map();
+    atuais.forEach(function(v) {
+        const r = melhorCorrecaoPlaca(v, 1);
+        if (r && (!saida.has(r.placa) || saida.get(r.placa) > r.custo)) saida.set(r.placa, r.custo);
+    });
+    return Array.from(saida, ([placa, custo]) => ({ placa, custo }));
+}
+
+const _RE_CAMPO_PLACA = /(CADASTRO\s+VE[^\s:;]{1,3}CULO\s*[:;.\-]?\s*)([^;:\n]{5,14}?)(?=\s*(?:[;:,.]|\n|$|\s(?:TIPO|MARCA|COR|ANO)\b))/i;
+
+// Tira a placa de uma linha lida, guiada pelo rótulo ou pela primeira leitura.
+function extrairPlacaDaLinha(texto, referencia) {
+    const t = String(texto || "").toUpperCase().replace(/[!|]/g, "I");
+    const campo = t.match(_RE_CAMPO_PLACA);
+    if (campo) return normalizarCandidato(campo[2]);
+    const proximas = t.split(/[^A-Z0-9]+/)
+        .filter(p => p.length >= 7 && p.length <= 9 && candidatosPlaca(p).length)
+        .map(p => ({ p, d: Math.min(...candidatosPlaca(p).map(c => hammingPlaca(c.placa, referencia.slice(0, 7)))) }))
+        .sort((a, b) => a.d - b.d);
+    return proximas.length && proximas[0].d <= 3 ? proximas[0].p : "";
+}
+
+// Caixa da(s) palavra(s) logo depois de "CADASTRO VEÍCULO:".
+function localizarPlacaDepoisDoRotulo(palavras) {
+    const lista = (palavras || []).filter(p => p && p.bbox && String(p.text || "").trim());
+    for (let i = 1; i < lista.length; i++) {
+        if (!/^VE.{1,3}CULO/i.test(lista[i].text) || !/CADASTRO/i.test(lista[i - 1].text)) continue;
+        let norm = "", caixa = null;
+        for (let k = i + 1; k < Math.min(lista.length, i + 5); k++) {
+            const bruto = String(lista[k].text);
+            const parte = normalizarCandidato(bruto.replace(/[!|]/g, "I"));
+            if (/^TIPO/.test(parte)) break;
+            if (parte) {
+                if (norm.length + parte.length > 9) break;
+                const b = lista[k].bbox;
+                if (caixa && !mesmaLinhaOCR(caixa, b)) break;
+                norm += parte;
+                caixa = caixa
+                    ? { x0: Math.min(caixa.x0, b.x0), y0: Math.min(caixa.y0, b.y0), x1: Math.max(caixa.x1, b.x1), y1: Math.max(caixa.y1, b.y1) }
+                    : { x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1 };
+            }
+            if (/[;:,.]$/.test(bruto)) break;
+        }
+        if (!caixa || norm.length < 5) return null;
+        return { norm: norm, caixa: { x0: caixa.x0 / ESCALA_OCR, y0: caixa.y0 / ESCALA_OCR, x1: caixa.x1 / ESCALA_OCR, y1: caixa.y1 / ESCALA_OCR } };
+    }
+    return null;
+}
+
+// Pontuação, barras, área e anos do caráter.
+const _MARCAS_VEICULO = "VW|VOLKSWAGEN|FIAT|GM|CHEVROLET|CHEV|HONDA|YAMAHA|TOYOTA|HYUNDAI|RENAULT|FORD|NISSAN|JEEP|PEUGEOT|CITROEN|KIA|BMW|SUZUKI|KAWASAKI|MITSUBISHI|MMC|AUDI|SCANIA|VOLVO|IVECO|DAFRA|SHINERAY|CHERY|CAOA";
+const _MODELOS_VEICULO = "GOL|FOX|POLO|UP|VOYAGE|SAVEIRO|VIRTUS|NIVUS|T-CROSS|TCROSS|KOMBI|UNO|PALIO|STRADA|TORO|ARGO|MOBI|SIENA|CRONOS|FIORINO|ONIX|PRISMA|CORSA|CELTA|CLASSIC|TRACKER|S10|SPIN|COBALT|CRUZE|MONTANA|CG|BIZ|POP|CB|NXR|XRE|PCX|CIVIC|CITY|FIT|HR-V|FAZER|FACTOR|XTZ|YBR|NMAX|MT|COROLLA|HILUX|ETIOS|YARIS|HB20|HB20S|CRETA|TUCSON|IX35|KWID|SANDERO|LOGAN|DUSTER|CLIO|OROCH|KA|FIESTA|ECOSPORT|RANGER|FOCUS|KICKS|MARCH|VERSA|FRONTIER|RENEGADE|COMPASS";
+
+function corrigirTextoCarater(texto) {
+    let t = corrigirCampos(String(texto || "").toUpperCase());
+
+    // O ";" entre os campos costuma ser lido como ":" "," ou ".".
+    t = t.replace(/\s*[;:,.]?\s+(TIPO|MARCA|MODELO|COR|ANO|MUNIC[IÍ1]P[IÍ1]O|SITUA[CÇ][AÃ]O)\s*[:;]\s*/g,
+        (todo, campo) => "; " + (/^MUN/.test(campo) ? "MUNICÍPIO" : /^SIT/.test(campo) ? "SITUAÇÃO" : campo) + ": ");
+
+    // Barra lida como I, 1, l ou |: FIATISTRADA -> FIAT/STRADA; VW/IGOL -> VW/GOL.
+    t = t.replace(new RegExp("(MARCA:\\s*(?:" + _MARCAS_VEICULO + "))(?:\\s*\\/\\s*[I1L|]|[I1L|]|\\s*\\/\\s*)(?=(?:" + _MODELOS_VEICULO + ")\\b)"), "$1/");
+
+    t = corrigirAno(t);
+
+    // Sujeira antes da área e pontuação sobrando no final.
+    t = t.replace(/(SITUAÇÃO:\s*[A-ZÇÃ ]+?)\s*[^A-Z0-9\s;]+\s*(?=\d{1,2}\/\d{1,3}M\b)/, "$1 ");
+    return t.replace(/[\s:;,.]+$/, "").trim();
+}
+
+// Ano-modelo é igual ao de fabricação ou o seguinte. Se não for, tenta trocar
+// um único número parecido; só corrige quando existe uma única solução.
+function corrigirSequenciaAnos(a, b) {
+    const valido = (x, y) => (+y === +x || +y === +x + 1) && +x >= 1950 && +x <= new Date().getFullYear() + 1;
+    if (valido(a, b)) return [a, b];
+    const grupos = ["0689", "38", "17", "56", "27"];
+    const solucoes = [];
+    [a, b].forEach(function(ano, qual) {
+        for (let i = 0; i < 4; i++) {
+            for (const g of grupos) {
+                if (!g.includes(ano[i])) continue;
+                for (const d of g) {
+                    if (d === ano[i]) continue;
+                    const novo = ano.slice(0, i) + d + ano.slice(i + 1);
+                    const par = qual === 0 ? [novo, b] : [a, novo];
+                    if (valido(par[0], par[1]) && !solucoes.some(s => s[0] === par[0] && s[1] === par[1])) solucoes.push(par);
+                }
+            }
+        }
+    });
+    return solucoes.length === 1 ? solucoes[0] : [a, b];
+}
+
 // Faz a conferência e devolve o texto com a placa já corrigida.
 async function aplicarRefinoPlaca(canvasOrig, dadosOCR, texto) {
 
@@ -2864,17 +2986,29 @@ async function aplicarRefinoPlaca(canvasOrig, dadosOCR, texto) {
     try {
 
         const textoBase = String(texto || "");
-        const placaTexto = encontrarPlaca(textoBase.toUpperCase());
-
-        if (!placaTexto) return texto;
-
         const palavras = (dadosOCR && (dadosOCR.words || (dadosOCR.data && dadosOCR.data.words))) || [];
-        const alvo = localizarPlacaNasPalavras(palavras, placaTexto);
+        const campo = textoBase.match(_RE_CAMPO_PLACA);
+        const lidoNoCampo = campo ? normalizarCandidato(campo[2]) : "";
+
+        // A leitura geral só serve de referência se tiver 7 caracteres certos.
+        const leituraLimpa = !campo || (lidoNoCampo.length === 7 && !!melhorCorrecaoPlaca(lidoNoCampo, 1));
+        const placaTexto = leituraLimpa ? encontrarPlaca(textoBase.toUpperCase()) : null;
+
+        const alvo = localizarPlacaDepoisDoRotulo(palavras) ||
+            (placaTexto ? localizarPlacaNasPalavras(palavras, placaTexto) : null);
+
+        // Coloca a placa conferida no lugar do que foi lido.
+        const trocarPlaca = function(nova) {
+            if (campo) return textoBase.replace(_RE_CAMPO_PLACA, (t, rotulo) => rotulo + nova);
+            const r = substituirPlacaNoTexto(textoBase, alvo.norm, nova);
+            return r.ok ? r.texto : null;
+        };
+
+        if (!placaTexto && !alvo) return texto;
 
         if (!alvo) {
             // Não foi possível isolar a placa na imagem: mantém a leitura
             // do texto e avisa que não houve conferência extra.
-            const custo = (melhorCorrecaoPlaca(placaTexto) || {}).custo;
             registrarConfiancaPlaca({
                 placa: placaTexto,
                 nivel: "baixa",
@@ -2885,45 +3019,32 @@ async function aplicarRefinoPlaca(canvasOrig, dadosOCR, texto) {
 
         document.getElementById("status").innerText = "Conferindo a placa...";
 
-        const palavraAlvo = palavras.find(p => {
-            const b = p?.bbox;
-            return b && Math.abs((b.x0 / ESCALA_OCR) - alvo.caixa.x0) < 2 &&
-                Math.abs((b.y0 / ESCALA_OCR) - alvo.caixa.y0) < 2;
-        });
-        const leituras = [{
-            texto: alvo.norm,
-            peso: 0.65,
-            confianca: Number(palavraAlvo?.confidence)
-        }];
-
+        // Relê a linha da placa em vários tamanhos. O leitor acerta bem mais com
+        // o texto ao redor do que com a placa isolada (que volta com confiança 0).
         const h = Math.max(1, alvo.caixa.y1 - alvo.caixa.y0);
-        const s0 = Math.max(2, Math.min(8, Math.round(60 / h)));
+        const meio = (alvo.caixa.y0 + alvo.caixa.y1) / 2;
+        const linha = palavras.map(p => p && p.bbox).filter(b => b &&
+            Math.abs((b.y0 + b.y1) / 2 / ESCALA_OCR - meio) < h * 0.6);
+        const faixa = {
+            x0: Math.max(alvo.caixa.x0 - h * 16, Math.min(alvo.caixa.x0, ...linha.map(b => b.x0 / ESCALA_OCR))),
+            x1: Math.min(alvo.caixa.x1 + h * 8, Math.max(alvo.caixa.x1, ...linha.map(b => b.x1 / ESCALA_OCR))),
+            y0: Math.min(alvo.caixa.y0, ...linha.map(b => b.y0 / ESCALA_OCR)),
+            y1: Math.max(alvo.caixa.y1, ...linha.map(b => b.y1 / ESCALA_OCR))
+        };
 
-        const planos = [
-            { modo: "cinza",     esc: s0,     psm: 7 },
-            { modo: "contraste", esc: s0,     psm: 7 },
-            { modo: "binaria",   esc: s0,     psm: 7 },
-            { modo: "cinza",     esc: s0 + 1, psm: 8 },
-            { modo: "contraste", esc: s0 + 1, psm: 8 },
-            { modo: "binaria",   esc: s0 + 1, psm: 8 },
-            { modo: "contraste", esc: s0 + 2, psm: 13 },
-            { modo: "cinza",     esc: s0 + 2, psm: 13 }
-        ];
+        const leituras = [{ texto: alvo.norm, peso: 1 }];
+        const planos = [[28, "contraste"], [34, "cinza"], [48, "contraste"], [34, "contraste"], [22, "contraste"]];
 
-        for (const plano of planos) {
+        for (const [altura, modo] of planos) {
             try {
-                const img = prepararRecortePlaca(canvasOrig, alvo.caixa, plano.esc, plano.modo);
+                const img = prepararRecortePlaca(canvasOrig, faixa, altura / h, modo);
                 const r = await ocrComParametros(img, {
-                    tessedit_pageseg_mode: String(plano.psm),
-                    tessedit_char_whitelist: "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
-                    preserve_interword_spaces: "0",
+                    tessedit_pageseg_mode: "7",
+                    tessedit_char_whitelist: "",
+                    preserve_interword_spaces: "1",
                     user_defined_dpi: "300"
                 });
-                leituras.push({
-                    texto: String((r && r.data && r.data.text) || ""),
-                    peso: 1,
-                    confianca: Number(r?.data?.confidence)
-                });
+                leituras.push({ texto: extrairPlacaDaLinha(r?.data?.text, alvo.norm), peso: 1 });
             } catch (e) {
                 console.warn("Leitura da placa falhou:", e);
             }
@@ -2931,51 +3052,35 @@ async function aplicarRefinoPlaca(canvasOrig, dadosOCR, texto) {
 
         const c = consensoPlaca(leituras);
 
-        if (!c || !c.placa || c.empate) {
-            registrarConfiancaPlaca({
-                placa: placaTexto,
-                nivel: "baixa",
-                validas: c?.validas || 0,
-                alternativas: c?.alternativas || []
-            });
+
+        if (!c) {
+            registrarConfiancaPlaca({ placa: placaTexto || "---", nivel: "baixa", validas: 0 });
             return texto;
         }
+        if (!c.placa) c.placa = placaTexto || c.lider;
 
-        // Correção automática somente com consenso muito forte.
-        // Leituras intermediárias nunca sobrescrevem silenciosamente a placa.
         let nivel = "baixa";
-        if (c.validas >= 6 && c.fracao >= 0.90) nivel = "alta";
-        else if (c.validas >= 5 && c.fracao >= 0.78) nivel = "media";
+        if (c.validas >= 5 && c.fracao >= 0.85) nivel = "alta";
+        else if (c.validas >= 3 && c.fracao >= 0.6) nivel = "media";
 
-        if (nivel !== "alta") {
-            registrarConfiancaPlaca({
-                placa: placaTexto,
-                nivel,
-                validas: c.validas,
-                alternativas: [c.placa, ...(c.alternativas || [])]
-            });
-            return texto;
-        }
+        // 5º caractere: 0/O e 1/I são quase iguais na imagem e os dois são válidos
+        // (placa antiga ou Mercosul). Nunca marca como totalmente conferida.
+        if (nivel === "alta" && /[01OI]/.test(c.placa[4])) nivel = "media";
 
-        const subst = substituirPlacaNoTexto(textoBase, alvo.norm, c.placa);
-        if (!subst.ok) {
-            registrarConfiancaPlaca({
-                placa: placaTexto,
-                nivel: "baixa",
-                validas: c.validas,
-                alternativas: [c.placa]
-            });
-            return texto;
-        }
+        // Quando a leitura geral já tinha uma placa válida e o consenso não é
+        // forte, ela é mantida, com aviso. Se a leitura geral veio quebrada,
+        // usa a placa mais votada, também com aviso.
+        const escolhida = nivel === "baixa" && placaTexto && c.fracao < 0.5 ? placaTexto : c.placa;
+        const novoTexto = trocarPlaca(escolhida);
 
         registrarConfiancaPlaca({
-            placa: c.placa,
-            nivel: "alta",
+            placa: escolhida,
+            nivel: novoTexto === null ? "baixa" : nivel,
             validas: c.validas,
-            alternativas: c.alternativas
+            alternativas: [c.placa, ...(c.alternativas || [])].filter((p, i, t) => p !== escolhida && t.indexOf(p) === i)
         });
 
-        return subst.texto;
+        return novoTexto === null ? texto : novoTexto;
 
     } catch (erro) {
         console.warn("Conferência da placa não concluída:", erro);
@@ -3093,9 +3198,7 @@ function corrigirAno(texto) {
             texto.replace(
                 regex,
                 "$1" +
-                ano1 +
-                "/" +
-                ano2
+                corrigirSequenciaAnos(ano1, ano2).join("/")
             );
     }
 
@@ -3454,11 +3557,8 @@ async function extrairSomenteCarater() {
 
     try {
         document.getElementById("status").innerText = "Lendo imagem e conferindo emplacamento...";
-        const canvas = document.createElement("canvas");
-        canvas.width = imagemOriginal.naturalWidth;
-        canvas.height = imagemOriginal.naturalHeight;
-        const ctx = canvas.getContext("2d", { willReadFrequently: true });
-        ctx.drawImage(imagemOriginal, 0, 0);
+        // Se houver uma área marcada na imagem, lê somente ela.
+        const canvas = obterCanvasSelecionado();
 
         const dados = await executarOCR(canvas, true);
         if (!dados) throw new Error("OCR não retornou dados.");
@@ -3509,7 +3609,14 @@ async function extrairSomenteCarater() {
         }
         const valorSituacao = depoisMarcador.slice(deslocamentoValor);
         const fimValor = valorSituacao.search(/[;\n\r]/);
-        const fimRelativo = fimValor >= 0 ? fimValor : valorSituacao.length;
+        let fimRelativo = fimValor >= 0 ? fimValor : valorSituacao.length;
+
+        // Situação ou área que continuou na linha de baixo (texto quebrado na tela).
+        if (fimValor >= 0 && valorSituacao[fimValor] !== ";") {
+            const continuacao = valorSituacao.slice(fimValor).match(/^\s*((?:CRIMINOSA\s*)?[0-9ILOSBGZ|]{1,2}\s*\/\s*[0-9ILOSBGZ|]{1,3}\s*M\b|CRIMINOSA\b)/i);
+            const linhaTemArea = /\d\s*\/\s*\d{1,3}\s*M\b/i.test(valorSituacao.slice(0, fimValor));
+            if (continuacao && !linhaTemArea) fimRelativo = fimValor + continuacao[0].length;
+        }
         const fim = situacaoMatch.index + situacaoMatch[0].length + deslocamentoValor + fimRelativo;
         let resultado = restante.slice(0, fim).trim()
             .replace(/[\r\n]+/g, " ")
@@ -3524,6 +3631,7 @@ async function extrairSomenteCarater() {
 
         // Detecta e corrige a placa somente quando o padrão completo é válido.
         // Não inventa caracteres se não houver confiança suficiente.
+        resultado = corrigirTextoCarater(resultado);
         const placa = encontrarPlaca("CADASTRO VEÍCULO: " + resultado);
         if (placa) resultado = corrigirPlacaNoTexto(resultado, placa);
         document.getElementById("resultado").value = resultado.toUpperCase();
@@ -9239,6 +9347,7 @@ salvarPermissoesAdministrador=async function(){
 
 /* ===== DERRUBAR USUÁRIO ===== */
 let canalDerrubar=null, baselineUpd=null;
+const esperandoDerrubar=new Map();
 
 async function lerAtualizadoEm(){
   const {data}=await sb.from("extrator_usuarios").select("updated_at").eq("id",usuarioAtual.id).single();
@@ -9253,9 +9362,15 @@ async function iniciarCanalDerrubar(){
       if(!usuarioAtual||!payload||payload.user_id!==usuarioAtual.id)return;
       const atual=await lerAtualizadoEm();
       if(atual&&atual!==baselineUpd){
+        // Confirma para o administrador antes de sair.
+        try{await canalDerrubar?.send({type:"broadcast",event:"derrubado",payload:{user_id:usuarioAtual.id}});}catch(e){console.warn(e);}
         await sairSistema();
         mostrarMsg("loginMsg","Sua sessão foi encerrada por um administrador.","warn");
       }
+    })
+    .on("broadcast",{event:"derrubado"},({payload})=>{
+      const avisar=payload&&esperandoDerrubar.get(payload.user_id);
+      if(avisar)avisar(true);
     }).subscribe();
 }
 
@@ -9271,15 +9386,31 @@ pararRealtimeLista=function(){_ext_par.apply(this,arguments);pararCanalDerrubar(
 
 async function derrubarUsuario(id,nome){
   if(!confirm("Derrubar "+(nome||"este usuário")+" agora?\n\nEle será desconectado imediatamente, se estiver online."))return;
-  const {error}=await sb.from("extrator_usuarios").update({updated_at:new Date().toISOString()}).eq("id",id);
-  if(error){console.error(error);alert("Não foi possível derrubar o usuário.");return;}
+  // O .select confirma que o banco alterou mesmo: sem permissão (RLS) ele não devolve erro, só zero linhas.
+  const {data,error}=await sb.from("extrator_usuarios").update({updated_at:new Date().toISOString()}).eq("id",id).select("id");
+  if(error||!data||!data.length){
+    console.error(error||"Nenhuma linha alterada");
+    alert("Não foi possível derrubar o usuário: o banco não autorizou a sua conta a fazer essa alteração. Peça a um administrador Full ou Master.");
+    return;
+  }
   try{
-    const canal=sb.channel("extrator-derrubar");
-    await new Promise(r=>canal.subscribe(st=>{if(st==="SUBSCRIBED")r();}));
-    await canal.send({type:"broadcast",event:"derrubar",payload:{user_id:id}});
-    sb.removeChannel(canal);
-  }catch(e){console.error(e);}
-  alert("Sinal de desconexão enviado.");
+    // Usa o canal que já está aberto. Abrir outro com o mesmo nome travava aqui.
+    if(!canalDerrubar)await iniciarCanalDerrubar();
+    for(let i=0;i<50&&canalDerrubar?.state!=="joined";i++)await new Promise(r=>setTimeout(r,100));
+    if(canalDerrubar?.state!=="joined")throw new Error("Canal indisponível");
+    const resposta=new Promise(r=>{esperandoDerrubar.set(id,r);setTimeout(()=>r(false),5000);});
+    const envio=await canalDerrubar.send({type:"broadcast",event:"derrubar",payload:{user_id:id}});
+    if(envio!=="ok")throw new Error("Envio: "+envio);
+    const caiu=await resposta;
+    esperandoDerrubar.delete(id);
+    alert(caiu
+      ? (nome||"Usuário")+" foi desconectado."
+      : "O aviso foi enviado, mas o aparelho de "+(nome||"usuário")+" não respondeu. Ele pode estar fora do sistema, sem internet ou com a página antiga aberta.");
+  }catch(e){
+    esperandoDerrubar.delete(id);
+    console.error(e);
+    alert("Não foi possível enviar o aviso de desconexão. Verifique a internet e tente de novo.");
+  }
 }
 
 const _ext_card=montarCardUsuario;
