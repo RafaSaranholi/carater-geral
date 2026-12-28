@@ -9451,7 +9451,7 @@ body.tema .user-bar .user-actions{order:1;flex-wrap:nowrap;gap:2px}
 body.tema .user-bar button{background:none;color:#cbd7e4;font-size:14px;font-weight:500;padding:9px 11px;white-space:nowrap}
 body.tema .user-bar button:hover{background:#223041;opacity:1}
 body.tema .aprovacoes-badge{background:var(--cor-roubo);font-size:12px;height:18px;min-width:18px;line-height:18px}
-body.tema .conteudo-principal{grid-template-columns:400px minmax(0,1fr);gap:32px;padding:26px 28px;max-width:1500px;margin:auto}
+body.tema .conteudo-principal{grid-template-columns:clamp(400px,36vw,540px) minmax(0,850px);justify-content:center;gap:32px;padding:26px 28px;max-width:1500px;margin:auto}
 body.tema .conteudo-esquerdo h1{font-size:22px;font-weight:600;margin:0 0 14px}
 body.tema .conteudo-esquerdo h3{font-size:15px;font-weight:600;margin:20px 0 8px}
 body.tema .area{background:var(--fundo);border:2px dashed #4b617a;padding:26px 18px;margin-bottom:12px}
@@ -9557,6 +9557,10 @@ body.tema .acoes>*{flex:1 0 auto;justify-content:center;text-align:center}
 body.tema .ficha .mod{font-size:18px}
 body.tema #listaSalvos{max-height:75vh}
 body.tema #appPrincipal.readonly-user #listaSalvos{max-height:none;min-height:0;overflow:visible}
+}
+@media(min-width:901px) and (max-width:1400px){
+body.tema #appPrincipal:not(.readonly-user) .item-salvo:not(.sem-placa){grid-template-columns:148px minmax(0,1fr)}
+body.tema #appPrincipal:not(.readonly-user) .item-salvo:not(.sem-placa) .acoes{grid-column:1/-1;margin-top:10px}
 }
 body.tema .pl .traco::before{content:"-";margin:0 1px}
 </style>
